@@ -1,0 +1,22 @@
+//#include "MPU6050.h"
+//uint8_t MPU6050_Initialise(MPU6050 *dev, I2C_HhandleTypeDef *i2cHandle){
+//	dev->i2cHandle = i2cHandle;
+//	dev->acc_mps2[0] = 0.0f;
+//	dev->acc_mps2[1] = 0.0f;
+//	dev->acc_mps2[2] = 0.0f;
+//	uint8_t errNum = 0;
+//	HAL_StatusTypeDef status;
+//	uint8_t regData;
+//	status - MPU6050_ReadRegister(dev, I2_SLV0_ADDR, &regData);
+//	errNum += (status != HAL_OK );
+////	if( regDdata !- MPU6050_D)
+//}
+//
+//
+//HAL_StatusTypeDef MPU6050_ReadRegister(MPU6050 *dev, uint8_t reg, uint8_t *data){
+//	return HAL_I2C_Mem_Read(dev->i2cHandle, MPU6050_I2C_ADDR, reg, I2C_MEMADD_SIZE_8BIT, data, 1, HAL_MAX_DELAY);
+//}
+//
+//HAL_StatusTypeDef MPU6050_ReadRegisters( MPU6050 *dev, uint8_t reg, uint8_t *data, uint8_t length){
+//	return HAL_I2C_Mem_Read(dev->i2cHandle, MPU6050_I2C_ADDR, reg, I2C_MEMADD_SIZE_8BIT, data, length);
+//}

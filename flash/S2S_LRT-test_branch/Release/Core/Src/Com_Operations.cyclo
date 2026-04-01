@@ -1,0 +1,13 @@
+../Core/Src/Com_Operations.c:52:6:COM_STATE	2
+../Core/Src/Com_Operations.c:18:6:INIT_COM	1
+../Core/Src/Com_Operations.c:208:6:COM_EXTRACT_CMD	2
+../Core/Src/Com_Operations.c:332:6:Turn_On_Power_Amp	1
+../Core/Src/Com_Operations.c:337:6:Turn_Off_Power_Amp	1
+../Core/Src/Com_Operations.c:349:6:COM_Transmit_Data	1
+../Core/Src/Com_Operations.c:815:9:MAKE_CRC	4
+../Core/Src/Com_Operations.c:74:19:Verify_Checksum	1
+../Core/Src/Com_Operations.c:100:9:COM_PACK_ACK	3
+../Core/Src/Com_Operations.c:225:19:Parse_GS_Command	7
+../Core/Src/Com_Operations.c:690:6:COM_Transmit	10
+../Core/Src/Com_Operations.c:849:6:ADDNICS_TX_MODE	1
+../Core/Src/Com_Operations.c:869:6:ADDNICS_RX_MODE	1

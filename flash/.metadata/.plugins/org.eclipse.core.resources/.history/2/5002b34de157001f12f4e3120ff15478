@@ -1,0 +1,155 @@
+/*
+ * lfs_port.c
+ *
+ *  Created on: Aug 8, 2024
+ *      Author: sanga
+ */
+
+
+#include "lfs_port.h"
+
+
+/*----------------------*/
+
+/*
+ * @brief	to read the FM identification data
+ *
+ * @param	SPI			pointer to the handle of SPI connected to Flash from which to read data
+ * @param	*rxData		typedef pointer to the data to be read
+ *
+ * @retval	20 bytes of specific data can be read
+ */
+//void Read_ID(SPI_HandleTypeDef *SPI, DEVICE_ID *rxData) {
+//	uint8_t cmd = READ_ID;
+//	DEVICE_ID buff;
+//	uint8_t data[20];
+//	int i;
+//	FM_Enable(SPI);
+//	HAL_Delay(1);
+//	HAL_SPI_Transmit(SPI, &cmd, 1, 300);
+//	HAL_SPI_Receive(SPI, data, 20, 1000);
+//	HAL_Delay(1);
+//	FM_Disable(SPI);
+//	HAL_Delay(500);
+//	buff.MAN_ID = data[0];
+//	buff.M_TYPE = data[1];
+//	buff.M_CAP = data[2];
+//	buff.REM_BYTES = data[3];
+//	buff.EXT_ID = data[4];
+//	buff.DEV_INFO = data[5];
+//	for (i = 6; i < 20; i++) {
+//		buff.UID[i] = data[i];
+//	}
+//	*rxData = buff;
+//
+//	return;
+//}
+
+int lfs_spi_flash_init(struct lfs_config *cfg) {
+//    SPI_FLASH_Init();
+//    SPI_FLASH_ModeBitReset();
+	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_RESET);
+    DEVICE_ID rxData;
+    Read_ID(&hspi3, &rxData);
+    if (0x9e == rxData.MAN_ID || 184 == rxData.MAN_ID )
+    {
+        cfg->read = lfs_spi_flash_read;
+        cfg->prog = lfs_spi_flash_prog;
+        cfg->erase = lfs_spi_flash_erase;
+        cfg->sync = lfs_spi_flash_sync;
+
+                 // Minimum reading byte, all read operation bytes must be its integer multiple
+        cfg->read_size = 16;
+                 // Minimum write byte number, all write operation bytes must be its integer multiple
+        cfg->prog_size = 16;
+                 // Erase the number of bytes of block operation, this option does not affect the RAM consumption, which can be larger than the physical erase size
+                 // But each file occupies at least one block, must be an integer multiple of the reading and writing operation bytes.
+        cfg->block_size = W25Q32_SECTOR_SIZE;
+                 // The number of blocks can be removed, that is, the capacity
+        cfg->block_count = W25Q32_SECTOR_NUM;
+                 // Littlefs system deletes the metadata log and moves metadata to another erase cycle number.
+                 // It is recommended to range from 100 to 1000, and the larger value has good performance but will cause wear distribution inconsistent.
+                 // Take the value of -1, that is, the block grade wear is balanced.
+        cfg->block_cycles = 500;
+                 // block cache size, each cache buffers a block data in RAM,
+                 // Littlefs system requires a read cache, a write cache, each file requires an additional cache.
+                 // Big bigger cache can improve performance by storing more data and reduces disk access quantity.
+        cfg->cache_size = 16;
+                 // First buffer size, and a larger pilot buffer can improve the number of blocks that can be discovered in allocation operations.
+                 // How many blocks are stepped each time when allocating the block, 16 means each assignment each time
+                 // Prave the first buffer to store in a compact Bit bit, so one byte in the RAM can correspond 8 blocks.
+                 // This value must be an integer multiple of 8
+        cfg->lookahead_size = 16;
+
+    	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
+        return LFS_ERR_OK;
+    } else {
+
+    	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
+        return LFS_ERR_IO;
+    }
+}
+
+/*
+   * @brief reads data from a certain area within the specified block
+   * @PARAM [in] LFS_CONFIG format parameters
+   * @Param [in] block logic block index marks, starting from 0
+   * @Param [in] Offset inside the block, this value needs to be removed by read_size
+   * @Param [OUT] Reads the output buffer of the data
+   * @Param [in] Size to read the number of bytes, this value needs to be removed by read_size, and LFS will ensure that it will not be across blocks when reading;
+   * @retval 0 success, <0 error code
+ */
+//int lfs_spi_flash_read(const struct lfs_config *cfg, lfs_block_t block, lfs_off_t off, void *buffer, lfs_size_t size) {
+//    // check if read is valid
+//    LFS_ASSERT(off % cfg->read_size == 0);
+//    LFS_ASSERT(size % cfg->read_size == 0);
+//    LFS_ASSERT(block < cfg->block_count);
+////    SPI_FLASH_ReadData(block * cfg->block_size + off, (uint8_t *)buffer, size);
+//        Bulk_Read_4B(block * cfg->block_size + off, (uint8_t *)buffer, size);
+//    return LFS_ERR_OK;
+//}
+//
+///*
+//   * @Brief writes the data into a certain area within the specified block. The area must have been erased first, and you can return LFS_ERR_CORRUPT to indicate that the block is corrupt.
+//   * @PARAM [in] LFS_CONFIG format parameters
+//   * @Param [in] block logic block index marks, starting from 0
+//   * @Param [in] Offset inside the block, this value needs to be removed by rprog_size
+//   * @Param [in] buffer writing data
+//   * @Param [in] Size number to be written, this value needs to be removed by read_size, LFS will ensure that it will not be across block when reading;
+//   * @retval 0 success, <0 error code
+// */
+//int lfs_spi_flash_prog(const struct lfs_config *cfg, lfs_block_t block, lfs_off_t off, const void *buffer, lfs_size_t size) {
+//    // check if write is valid
+//    LFS_ASSERT(off % cfg->prog_size == 0);
+//    LFS_ASSERT(size % cfg->prog_size == 0);
+//    LFS_ASSERT(block < cfg->block_count);
+////    SPI_FLASH_WriteEnable();
+////    SPI_FLASH_Program(block * cfg->block_size + off, (uint8_t *)buffer, size);
+//
+//    Page_Write_4B(block * cfg->block_size + off, (uint8_t *)buffer, size);
+//    return LFS_ERR_OK;
+//}
+//
+///*
+//   * @Brief erase the specified block. The block must be erased before writing, and the state of being erased is undefined
+//   * @PARAM [in] LFS_CONFIG format parameters
+//   * @Param [in] block to erase the logical block index number, starting from 0
+//   * @retval 0 success, <0 error code
+// */
+//int lfs_spi_flash_erase(const struct lfs_config *cfg, lfs_block_t block) {
+//    // check if erase is valid
+//    LFS_ASSERT(block < cfg->block_count);
+////    SPI_FLASH_WriteEnable();
+////    SPI_FLASH_SectorErase(block * cfg->block_size);
+//    Sector_Erase_4B(0x1200,block * cfg->block_size);
+//    return LFS_ERR_OK;
+//}
+
+/*
+   * @BrIEF Synchronize the underlying block device. If the bottom block device does not synchronize this operation, you can return directly.
+   * @Param [in] LFS_CONFIG format parameters;
+   * @retval 0 success, <0 error code
+ */
+int lfs_spi_flash_sync(const struct lfs_config *cfg) {
+    return LFS_ERR_OK;
+}

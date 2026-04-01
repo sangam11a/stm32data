@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;littlefs-redefined/Core/Src/command_parser&apos; to &apos;command_parser.c&apos;" description="Rename resource &apos;command_parser&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Src/command_parser" name="command_parser.c" stamp="1725026825897" updateReferences="true"/>
+</session>

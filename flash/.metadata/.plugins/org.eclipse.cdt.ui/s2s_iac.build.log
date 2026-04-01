@@ -1,0 +1,58 @@
+09:00:32 **** Incremental Build of configuration Debug for project s2s_iac ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:125:8: error: 'PC_CMD' undeclared (first use in this function)
+  125 |    if (PC_CMD || DEBUG_DATA_RX_FLAG) {
+      |        ^~~~~~
+../Core/Src/main.c:125:8: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:125:18: error: 'DEBUG_DATA_RX_FLAG' undeclared (first use in this function)
+  125 |    if (PC_CMD || DEBUG_DATA_RX_FLAG) {
+      |                  ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:127:6: warning: implicit declaration of function 'SATELLITE_OPERATION_PC' [-Wimplicit-function-declaration]
+  127 |      SATELLITE_OPERATION_PC();
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:132:9: error: 'COM_DATA_RX_FLAG' undeclared (first use in this function)
+  132 |     if (COM_DATA_RX_FLAG && ANT_DEPLOY_STATUS == DEPLOYED) {
+      |         ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:132:50: error: 'DEPLOYED' undeclared (first use in this function)
+  132 |     if (COM_DATA_RX_FLAG && ANT_DEPLOY_STATUS == DEPLOYED) {
+      |                                                  ^~~~~~~~
+../Core/Src/main.c:142:10: error: 'COM_RX_DATA' undeclared (first use in this function)
+  142 |      if (COM_RX_DATA[0] == AX25_HEADER_FOOTER) {
+      |          ^~~~~~~~~~~
+../Core/Src/main.c:142:28: error: 'AX25_HEADER_FOOTER' undeclared (first use in this function)
+  142 |      if (COM_RX_DATA[0] == AX25_HEADER_FOOTER) {
+      |                            ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:143:11: error: 'DCOMMAND_RX_SUCCESS' undeclared (first use in this function)
+  143 |       if (DCOMMAND_RX_SUCCESS == UL_NOT_RX) {
+      |           ^~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:143:34: error: 'UL_NOT_RX' undeclared (first use in this function)
+  143 |       if (DCOMMAND_RX_SUCCESS == UL_NOT_RX) {
+      |                                  ^~~~~~~~~
+../Core/Src/main.c:144:30: error: 'UL_RX' undeclared (first use in this function)
+  144 |        DCOMMAND_RX_SUCCESS = UL_RX;
+      |                              ^~~~~
+../Core/Src/main.c:145:8: warning: implicit declaration of function 'Store_Flag_Data' [-Wimplicit-function-declaration]
+  145 |        Store_Flag_Data();
+      |        ^~~~~~~~~~~~~~~
+../Core/Src/main.c:147:11: warning: implicit declaration of function 'Parse_GS_Command' [-Wimplicit-function-declaration]
+  147 |       if (Parse_GS_Command(COM_RX_DATA, GS_CMD) == HAL_OK) {
+      |           ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:147:41: error: 'GS_CMD' undeclared (first use in this function)
+  147 |       if (Parse_GS_Command(COM_RX_DATA, GS_CMD) == HAL_OK) {
+      |                                         ^~~~~~
+../Core/Src/main.c:149:8: warning: implicit declaration of function 'SATELLITE_OPERATION_GS' [-Wimplicit-function-declaration]
+  149 |        SATELLITE_OPERATION_GS();
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:157:32: error: 'COM_RX_DATA_BUFFER_LEN' undeclared (first use in this function)
+  157 |      memset(COM_RX_DATA, '\0', COM_RX_DATA_BUFFER_LEN);
+      |                                ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:158:6: error: 'COM_DATA_TX_FLAG' undeclared (first use in this function)
+  158 |      COM_DATA_TX_FLAG = 0;
+      |      ^~~~~~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:52: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+
+09:00:33 Build Failed. 13 errors, 4 warnings. (took 483ms)
+

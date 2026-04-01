@@ -1,0 +1,38 @@
+16:54:32 **** Incremental Build of configuration Debug for project uart_mcu1 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DCORE_CM4 -DUSE_HAL_DRIVER -DSTM32WL55xx -c -I../Core/Inc -I../Drivers/STM32WLxx_HAL_Driver/Inc -I../Drivers/STM32WLxx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32WLxx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:107:30: warning: pointer targets in passing argument 2 of 'HAL_UART_Transmit' differ in signedness [-Wpointer-sign]
+  107 |    HAL_UART_Transmit(&huart1,"test1",5,100);
+      |                              ^~~~~~~
+      |                              |
+      |                              char *
+In file included from ../Core/Inc/stm32wlxx_hal_conf.h:304,
+                 from ../Drivers/STM32WLxx_HAL_Driver/Inc/stm32wlxx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32WLxx_HAL_Driver/Inc/stm32wlxx_hal_uart.h:1617:73: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'char *'
+ 1617 | HAL_StatusTypeDef HAL_UART_Transmit(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                                ~~~~~~~~~^~~~~
+../Core/Src/main.c: In function 'RxCpltCallback':
+../Core/Src/main.c:241:2: warning: implicit declaration of function 'HAL_UART_Receive_IN'; did you mean 'HAL_UART_Receive_IT'? [-Wimplicit-function-declaration]
+  241 |  HAL_UART_Receive_IN(&huart1, rx_buf, sizeof(rx_buf));
+      |  ^~~~~~~~~~~~~~~~~~~
+      |  HAL_UART_Receive_IT
+arm-none-eabi-gcc -o "uart_mcu1.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\communication\uart_mcu1\STM32WL55JCIX_FLASH.ld" --specs=nosys.specs -Wl,-Map="uart_mcu1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: uart_mcu1.elf
+ 
+arm-none-eabi-size   uart_mcu1.elf 
+arm-none-eabi-objdump -h -S  uart_mcu1.elf  > "uart_mcu1.list"
+arm-none-eabi-objcopy  -O binary  uart_mcu1.elf  "uart_mcu1.bin"
+   text	   data	    bss	    dec	    hex	filename
+  19652	     20	   1916	  21588	   5454	uart_mcu1.elf
+Finished building: default.size.stdout
+ 
+Finished building: uart_mcu1.bin
+ 
+Finished building: uart_mcu1.list
+ 
+
+16:54:33 Build Finished. 0 errors, 2 warnings. (took 1s.508ms)
+

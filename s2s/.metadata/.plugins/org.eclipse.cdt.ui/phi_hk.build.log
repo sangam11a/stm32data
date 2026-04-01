@@ -1,0 +1,35 @@
+17:36:17 **** Build of configuration Debug for project phi_hk ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/IMU.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/IMU.d" -MT"Core/Src/IMU.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/IMU.o"
+arm-none-eabi-gcc "../Core/Src/MT25QL.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/MT25QL.d" -MT"Core/Src/MT25QL.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/MT25QL.o"
+arm-none-eabi-gcc "../Core/Src/mpu.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/mpu.d" -MT"Core/Src/mpu.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/mpu.o"
+../Core/Src/MT25QL.c:8:10: fatal error: MT25QL.h: No such file or directory
+    8 | #include "MT25QL.h"
+      |          ^~~~~~~~~~
+compilation terminated.
+make: *** [Core/Src/subdir.mk:49: Core/Src/MT25QL.o] Error 1
+make: *** Waiting for unfinished jobs....
+../Core/Src/IMU.c:9:10: fatal error: variables.h: No such file or directory
+    9 | #include "variables.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+../Core/Src/mpu.c: In function 'writeRegister':
+../Core/Src/mpu.c:49:2: warning: implicit declaration of function 'osDelay' [-Wimplicit-function-declaration]
+   49 |  osDelay(10);
+      |  ^~~~~~~
+../Core/Src/mpu.c: In function 'HouseKeeping':
+../Core/Src/mpu.c:182:3: warning: implicit declaration of function 'MPU_Data' [-Wimplicit-function-declaration]
+  182 |   MPU_Data();
+      |   ^~~~~~~~
+../Core/Src/mpu.c: At top level:
+../Core/Src/mpu.c:186:1: warning: backslash-newline at end of file
+  186 | \
+      |  
+../Core/Src/mpu.c:11:16: warning: '_buffer' defined but not used [-Wunused-variable]
+   11 | static uint8_t _buffer[14];
+      |                ^~~~~~~
+make: *** [Core/Src/subdir.mk:49: Core/Src/IMU.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+
+17:36:17 Build Failed. 5 errors, 4 warnings. (took 475ms)
+

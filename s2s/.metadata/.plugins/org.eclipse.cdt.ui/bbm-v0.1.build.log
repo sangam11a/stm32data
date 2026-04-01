@@ -1,0 +1,12 @@
+14:16:55 **** Incremental Build of configuration Debug for project bbm-v0.1 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/flash_sector.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/flash_sector.d" -MT"Core/Src/flash_sector.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/flash_sector.o"
+../Core/Src/flash_sector.c:22:10: fatal error: stm32h4xx_hal_conf.h: No such file or directory
+   22 | #include "stm32h4xx_hal_conf.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Core/Src/subdir.mk:43: Core/Src/flash_sector.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+
+14:16:55 Build Failed. 2 errors, 0 warnings. (took 448ms)
+

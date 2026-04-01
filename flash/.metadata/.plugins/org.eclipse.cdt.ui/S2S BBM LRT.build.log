@@ -1,0 +1,10 @@
+19:23:54 **** Incremental Build of configuration Debug for project S2S BBM LRT ****
+make -j16 all 
+arm-none-eabi-size   S2S\ BBM\ LRT.elf 
+   text	   data	    bss	    dec	    hex	filename
+  36824	    492	  16892	  54208	   d3c0	S2S BBM LRT.elf
+Finished building: default.size.stdout
+ 
+
+19:23:54 Build Finished. 0 errors, 0 warnings. (took 665ms)
+

@@ -1,0 +1,5 @@
+cvt.c:21:1:cvt	64	static
+cvt.c:106:1:ecvt	40	static
+cvt.c:112:1:ecvtbuf	40	static
+cvt.c:118:1:fcvt	40	static
+cvt.c:124:1:fcvtbuf	40	static

@@ -1,0 +1,10 @@
+12:17:12 **** Incremental Build of configuration Debug for project phi uart commander ****
+make -j16 all 
+arm-none-eabi-size   phi\ uart\ commander.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5360	     20	   1716	   7096	   1bb8	phi uart commander.elf
+Finished building: default.size.stdout
+ 
+
+12:17:12 Build Finished. 0 errors, 0 warnings. (took 462ms)
+

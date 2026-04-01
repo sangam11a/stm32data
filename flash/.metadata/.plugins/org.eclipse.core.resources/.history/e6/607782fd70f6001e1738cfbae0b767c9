@@ -1,0 +1,18 @@
+/*
+ * mt25ql.cpp
+ *
+ *  Created on: Apr 9, 2024
+ *      Author: sanga
+ */
+
+#include "mt25ql.h"
+
+mt25ql::mt25ql() {
+	// TODO Auto-generated constructor stub
+
+}
+
+mt25ql::~mt25ql() {
+	// TODO Auto-generated destructor stub
+}
+

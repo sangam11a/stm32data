@@ -1,0 +1,39 @@
+15:18:24 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:113:1: warning: multi-line comment [-Wcomment]
+  113 | // char *data = "hello FLASH from ControllerTech\
+      | ^
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:403:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:516:25: warning: initializer-string for array of chars is too long
+  516 |     uint8_t pData[10] = "OBC running";
+      |                         ^~~~~~~~~~~~~
+../Core/Src/main.c:506:13: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  506 |     uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:504:14: warning: unused variable 'temp' [-Wunused-variable]
+  504 |     uint32_t temp = 0x000A016;
+      |              ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  25488	     24	   3408	  28920	   70f8	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+
+15:18:26 Build Finished. 0 errors, 5 warnings. (took 1s.993ms)
+

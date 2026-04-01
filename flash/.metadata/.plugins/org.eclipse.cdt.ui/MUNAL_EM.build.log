@@ -1,0 +1,10 @@
+12:18:15 **** Incremental Build of configuration Debug for project MUNAL_EM ****
+make -j16 all 
+arm-none-eabi-size   MUNAL_EM.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 108656	    572	  41912	 151140	  24e64	MUNAL_EM.elf
+Finished building: default.size.stdout
+ 
+
+12:18:16 Build Finished. 0 errors, 0 warnings. (took 780ms)
+

@@ -1,0 +1,10 @@
+14:40:11 **** Incremental Build of configuration Debug for project lora1_tx ****
+make -j16 all 
+arm-none-eabi-size   lora1_tx.elf 
+   text	   data	    bss	    dec	    hex	filename
+  41036	    124	   2668	  43828	   ab34	lora1_tx.elf
+Finished building: default.size.stdout
+ 
+
+14:40:11 Build Finished. 0 errors, 0 warnings. (took 296ms)
+

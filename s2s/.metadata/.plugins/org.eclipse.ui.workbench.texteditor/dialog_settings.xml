@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
+		<item key="selection" value="storage1"/>
+		<item key="wrap" value="true"/>
+		<item key="casesensitive" value="true"/>
+		<item key="wholeword" value="false"/>
+		<item key="incremental" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<list key="findhistory">
+			<item value="storage1"/>
+			<item value="mux"/>
+			<item value="MFM_SPI_HANDLETYPEDEF"/>
+			<item value="get_current_address"/>
+			<item value="temp_internal_memory"/>
+			<item value="sat"/>
+			<item value="MPU6500_t"/>
+			<item value="EXTERNAL_FLASH_SECTOR_ADDRESS"/>
+			<item value="INTERNAL_FLASH_SECTOR_ADDR"/>
+			<item value=" STARTING"/>
+			<item value="sector_address"/>
+			<item value="flashAddress"/>
+			<item value="buff"/>
+			<item value="0x08020000"/>
+			<item value="WRITE_TO_INTERNAL_FLASH"/>
+		</list>
+		<list key="replacehistory">
+			<item value="hspi3"/>
+			<item value="EXTERNAL_FLASH_BLOCK_ADDRESS"/>
+			<item value="EXTERNAL_FLASH_SECTOR_ADDR"/>
+			<item value=" ENDING"/>
+			<item value="SECTOR_NUMBER"/>
+			<item value="08"/>
+			<item value=""/>
+			<item value="80"/>
+			<item value="dummy[x]"/>
+			<item value="ADC"/>
+			<item value="hspi5"/>
+			<item value="hspi2"/>
+			<item value="hspi4"/>
+			<item value="int16_t"/>
+			<item value="HAL_Delay"/>
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="1159"/>
+		<item key="DIALOG_Y_ORIGIN" value="309"/>
+		<item key="DIALOG_WIDTH" value="284"/>
+		<item key="DIALOG_HEIGHT" value="391"/>
+		<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+	</section>
+</section>

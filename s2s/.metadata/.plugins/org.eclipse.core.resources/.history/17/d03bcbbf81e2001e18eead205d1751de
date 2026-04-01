@@ -1,0 +1,13 @@
+#include "MPU6050.h"
+HAL_Status_TypeDef write_to_reg(I2C_HandleTypeDef *i2cHandle, int source_memory_address, int destination_memory_address, uint8_t *data_holder){
+	return HAL_I2C_Mem_Write(i2cHandle, source_memory_address, destination_memory_address, 1, data_holder, sizeof(data_holder),1000 );
+}
+
+void MPU6050_Initialise(I2C_HandleTypeDef *i2cHandle){
+	uint8_t check, data;
+	check = write_to_reg(&i2cHandle, WHO_AM_I_REG, MPU6050_ADDR);
+	if(check == HAL_OK){
+		data = 100;
+
+	}
+}

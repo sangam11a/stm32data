@@ -1,0 +1,450 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file           : main.c
+  * @brief          : Main program body
+  ******************************************************************************
+  * @attention
+  *
+  * <h2><center>&copy; Copyright (c) 2024 STMicroelectronics.
+  * All rights reserved.</center></h2>
+  *
+  * This software component is licensed by ST under Ultimate Liberty license
+  * SLA0044, the "License"; You may not use this file except in compliance with
+  * the License. You may obtain a copy of the License at:
+  *                             www.st.com/SLA0044
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+/* Includes ------------------------------------------------------------------*/
+#include "main.h"
+#include "adc.h"
+#include "spi.h"
+#include "tim.h"
+#include "usart.h"
+#include "usb_device.h"
+#include "gpio.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include "mpu.h"
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+
+/* USER CODE BEGIN PV */
+/*
+ * MPU9250.c
+ *
+ *  Created on: Mar 13, 2022
+ *      Author: MarkSherstan
+ */
+
+#include "MPU9250.h"
+
+/// @brief Check for connection, reset IMU, and set full range scale
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+uint8_t MPU_begin(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250)
+{
+    // Initialize variables
+    uint8_t check, addr, val;
+
+    // Confirm device
+    MPU_REG_READ(SPIx, pMPU9250, WHO_AM_I, &check, 1);
+    if (check == WHO_AM_I_9250_ANS)
+    {
+        // Startup / reset the sensor
+        addr = PWR_MGMT_1;
+        val = 0x00;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+
+        // Disable I2C (SPI only)
+        addr = USER_CTRL;
+        val = 0x10;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+
+        // Set the full scale ranges
+        MPU_writeAccFullScaleRange(SPIx, pMPU9250, pMPU9250->settings.aFullScaleRange);
+        MPU_writeGyroFullScaleRange(SPIx, pMPU9250, pMPU9250->settings.gFullScaleRange);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+/// @brief Read a specific registry address
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+/// @param pAddr Pointer to address to be written to
+/// @param pVal Pointer of value to write to given address
+void MPU_REG_WRITE(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250, uint8_t *pAddr, uint8_t *pVal)
+{
+    MPU_CS(pMPU9250, CS_SELECT);
+    HAL_SPI_Transmit(SPIx, pAddr, 1, SPI_TIMOUT_MS);
+    HAL_SPI_Transmit(SPIx, pVal, 1, SPI_TIMOUT_MS);
+    MPU_CS(pMPU9250, CS_DESELECT);
+}
+
+/// @brief Read a specific registry address
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+/// @param addr Address to start reading at
+/// @param pRxData Pointer to data buffer
+/// @param RxSize Size of data buffer
+void MPU_REG_READ(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250, uint8_t addr, uint8_t *pRxData, uint16_t RxSize)
+{
+    MPU_CS(pMPU9250, CS_SELECT);
+    uint8_t writeAddr = addr | READWRITE;
+    HAL_SPI_Transmit(SPIx, &writeAddr, 1, SPI_TIMOUT_MS);
+    HAL_SPI_Receive(SPIx, pRxData, RxSize, SPI_TIMOUT_MS);
+    MPU_CS(pMPU9250, CS_DESELECT);
+}
+
+/// @brief Set CS state to either start or end transmissions
+/// @param pMPU9250 Pointer to master MPU9250 struct
+/// @param state Set low to select, high to deselect
+void MPU_CS(MPU9250_t *pMPU9250, uint8_t state)
+{
+    HAL_GPIO_WritePin(pMPU9250->settings.CS_PORT, pMPU9250->settings.CS_PIN, state);
+}
+
+/// @brief Set the accelerometer full scale range
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+/// @param aScale Set 0 for ±2g, 1 for ±4g, 2 for ±8g, and 3 for ±16g
+void MPU_writeAccFullScaleRange(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250, uint8_t aScale)
+{
+    // Variable init
+    uint8_t addr = ACCEL_CONFIG;
+    uint8_t val;
+
+    // Set the value
+    switch (aScale)
+    {
+    case AFSR_2G:
+        pMPU9250->sensorData.aScaleFactor = 16384.0;
+        val = 0x00;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    case AFSR_4G:
+        pMPU9250->sensorData.aScaleFactor = 8192.0;
+        val = 0x08;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    case AFSR_8G:
+        pMPU9250->sensorData.aScaleFactor = 4096.0;
+        val = 0x10;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    case AFSR_16G:
+        pMPU9250->sensorData.aScaleFactor = 2048.0;
+        val = 0x18;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    default:
+        pMPU9250->sensorData.aScaleFactor = 8192.0;
+        val = 0x08;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    }
+}
+
+/// @brief Set the gyroscope full scale range
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+/// @param gScale Set 0 for ±250°/s, 1 for ±500°/s, 2 for ±1000°/s, and 3 for ±2000°/s
+void MPU_writeGyroFullScaleRange(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250, uint8_t gScale)
+{
+    // Variable init
+    uint8_t addr = GYRO_CONFIG;
+    uint8_t val;
+
+    // Set the value
+    switch (gScale)
+    {
+    case GFSR_250DPS:
+        pMPU9250->sensorData.gScaleFactor = 131.0;
+        val = 0x00;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    case GFSR_500DPS:
+        pMPU9250->sensorData.gScaleFactor = 65.5;
+        val = 0x08;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    case GFSR_1000DPS:
+        pMPU9250->sensorData.gScaleFactor = 32.8;
+        val = 0x10;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    case GFSR_2000DPS:
+        pMPU9250->sensorData.gScaleFactor = 16.4;
+        val = 0x18;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    default:
+        pMPU9250->sensorData.gScaleFactor = 65.5;
+        val = 0x08;
+        MPU_REG_WRITE(SPIx, pMPU9250, &addr, &val);
+        break;
+    }
+}
+
+/// @brief Read raw data from IMU
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+void MPU_readRawData(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250)
+{
+    // Init buffer
+    uint8_t buf[14];
+
+    // Subroutine for reading the raw data
+    MPU_REG_READ(SPIx, pMPU9250, ACCEL_XOUT_H, &buf[0], 14);
+
+    // Bit shift the data
+    pMPU9250->rawData.ax = buf[0] << 8 | buf[1];
+    pMPU9250->rawData.ay = buf[2] << 8 | buf[3];
+    pMPU9250->rawData.az = buf[4] << 8 | buf[5];
+    // temperature = buf[6] << 8 | buf[7];
+    pMPU9250->rawData.gx = buf[8] << 8 | buf[9];
+    pMPU9250->rawData.gy = buf[10] << 8 | buf[11];
+    pMPU9250->rawData.gz = buf[12] << 8 | buf[13];
+}
+
+/// @brief Find offsets for each axis of gyroscope
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+/// @param numCalPoints Number of data points to average
+void MPU_calibrateGyro(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250, uint16_t numCalPoints)
+{
+    // Init
+    int32_t x = 0;
+    int32_t y = 0;
+    int32_t z = 0;
+
+    // Zero guard
+    if (numCalPoints == 0)
+    {
+        numCalPoints = 1;
+    }
+
+    // Save specified number of points
+    for (uint16_t ii = 0; ii < numCalPoints; ii++)
+    {
+        MPU_readRawData(SPIx, pMPU9250);
+        x += pMPU9250->rawData.gx;
+        y += pMPU9250->rawData.gy;
+        z += pMPU9250->rawData.gz;
+        HAL_Delay(3);
+    }
+
+    // Average the saved data points to find the gyroscope offset
+    pMPU9250->gyroCal.x = (float)x / (float)numCalPoints;
+    pMPU9250->gyroCal.y = (float)y / (float)numCalPoints;
+    pMPU9250->gyroCal.z = (float)z / (float)numCalPoints;
+}
+
+/// @brief Calculate the real world sensor values
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+void MPU_readProcessedData(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250)
+{
+    // Get raw values from the IMU
+    MPU_readRawData(SPIx, pMPU9250);
+
+    // Convert accelerometer values to g's
+    pMPU9250->sensorData.ax = pMPU9250->rawData.ax / pMPU9250->sensorData.aScaleFactor;
+    pMPU9250->sensorData.ay = pMPU9250->rawData.ay / pMPU9250->sensorData.aScaleFactor;
+    pMPU9250->sensorData.az = pMPU9250->rawData.az / pMPU9250->sensorData.aScaleFactor;
+
+    // Compensate for gyro offset
+    pMPU9250->sensorData.gx = pMPU9250->rawData.gx - pMPU9250->gyroCal.x;
+    pMPU9250->sensorData.gy = pMPU9250->rawData.gy - pMPU9250->gyroCal.y;
+    pMPU9250->sensorData.gz = pMPU9250->rawData.gz - pMPU9250->gyroCal.z;
+
+    // Convert gyro values to deg/s
+    pMPU9250->sensorData.gx /= pMPU9250->sensorData.gScaleFactor;
+    pMPU9250->sensorData.gy /= pMPU9250->sensorData.gScaleFactor;
+    pMPU9250->sensorData.gz /= pMPU9250->sensorData.gScaleFactor;
+}
+
+/// @brief Calculate the attitude of the sensor in degrees using a complementary filter
+/// @param SPIx Pointer to SPI structure config
+/// @param pMPU9250 Pointer to master MPU9250 struct
+void MPU_calcAttitude(SPI_HandleTypeDef *SPIx, MPU9250_t *pMPU9250)
+{
+    // Read processed data
+    MPU_readProcessedData(SPIx, pMPU9250);
+
+    // Complementary filter
+    float accelPitch = atan2(pMPU9250->sensorData.ay, pMPU9250->sensorData.az) * RAD2DEG;
+    float accelRoll = atan2(pMPU9250->sensorData.ax, pMPU9250->sensorData.az) * RAD2DEG;
+
+    pMPU9250->attitude.r = pMPU9250->attitude.tau * (pMPU9250->attitude.r - pMPU9250->sensorData.gy * pMPU9250->attitude.dt) + (1 - pMPU9250->attitude.tau) * accelRoll;
+    pMPU9250->attitude.p = pMPU9250->attitude.tau * (pMPU9250->attitude.p - pMPU9250->sensorData.gx * pMPU9250->attitude.dt) + (1 - pMPU9250->attitude.tau) * accelPitch;
+    pMPU9250->attitude.y += (pMPU9250->sensorData.gz * pMPU9250->attitude.dt);
+}
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+void SystemClock_Config(void);
+/* USER CODE BEGIN PFP */
+
+/* USER CODE END PFP */
+
+/* Private user code ---------------------------------------------------------*/
+/* USER CODE BEGIN 0 */
+
+/* USER CODE END 0 */
+
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
+int main(void)
+{
+  /* USER CODE BEGIN 1 */
+
+  /* USER CODE END 1 */
+
+  /* MCU Configuration--------------------------------------------------------*/
+
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  HAL_Init();
+
+  /* USER CODE BEGIN Init */
+
+  /* USER CODE END Init */
+
+  /* Configure the system clock */
+  SystemClock_Config();
+
+  /* USER CODE BEGIN SysInit */
+
+  /* USER CODE END SysInit */
+
+  /* Initialize all configured peripherals */
+  MX_GPIO_Init();
+  MX_SPI3_Init();
+  MX_UART7_Init();
+  MX_USB_DEVICE_Init();
+  MX_SPI4_Init();
+  MX_USART1_UART_Init();
+  MX_ADC1_Init();
+  MX_ADC3_Init();
+  MX_SPI5_Init();
+  MX_SPI2_Init();
+  MX_TIM7_Init();
+  /* USER CODE BEGIN 2 */
+
+  /* USER CODE END 2 */
+
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+  {
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+  }
+  /* USER CODE END 3 */
+}
+
+/**
+  * @brief System Clock Configuration
+  * @retval None
+  */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /** Configure the main internal regulator output voltage
+  */
+  __HAL_RCC_PWR_CLK_ENABLE();
+  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+  /** Initializes the RCC Oscillators according to the specified parameters
+  * in the RCC_OscInitTypeDef structure.
+  */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+  RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+  RCC_OscInitStruct.PLL.PLLM = 12;
+  RCC_OscInitStruct.PLL.PLLN = 168;
+  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
+  RCC_OscInitStruct.PLL.PLLQ = 7;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+/* USER CODE BEGIN 4 */
+
+/* USER CODE END 4 */
+
+/**
+  * @brief  This function is executed in case of error occurrence.
+  * @retval None
+  */
+void Error_Handler(void)
+{
+  /* USER CODE BEGIN Error_Handler_Debug */
+  /* User can add his own implementation to report the HAL error return state */
+  __disable_irq();
+  while (1)
+  {
+  }
+  /* USER CODE END Error_Handler_Debug */
+}
+
+#ifdef  USE_FULL_ASSERT
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
+void assert_failed(uint8_t *file, uint32_t line)
+{
+  /* USER CODE BEGIN 6 */
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* USER CODE END 6 */
+}
+#endif /* USE_FULL_ASSERT */
+
+/************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/

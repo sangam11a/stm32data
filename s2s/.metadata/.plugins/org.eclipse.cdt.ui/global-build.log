@@ -1,0 +1,1024 @@
+13:52:09 **** Clean-only build of configuration Debug for project s2s_flash ****
+make -j16 clean 
+rm -rf  default.size.stdout  s2s_flash.list  s2s_flash.elf  ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.o ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.o  ./Core/Startup/startup_stm32f427aihx.o  ./Core/Src/MT25QL.o ./Core/Src/main.o ./Core/Src/stm32f4xx_hal_msp.o ./Core/Src/stm32f4xx_it.o ./Core/Src/syscalls.o ./Core/Src/sysmem.o ./Core/Src/system_stm32f4xx.o  ./Core/Startup/startup_stm32f427aihx.d  ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.d  ./Core/Src/MT25QL.d ./Core/Src/main.d ./Core/Src/stm32f4xx_hal_msp.d ./Core/Src/stm32f4xx_it.d ./Core/Src/syscalls.d ./Core/Src/sysmem.d ./Core/Src/system_stm32f4xx.d  s2s_flash.bin  s2s_flash.elf
+ 
+13:53:26 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:142:23: warning: initializer-string for array of chars is too long
+  142 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:132:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  132 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:130:12: warning: unused variable 'temp' [-Wunused-variable]
+  130 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  23684	     20	   3388	  27092	   69d4	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+13:56:23 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-size   BBM_v0.elf 
+   text	   data	    bss	    dec	    hex	filename
+  23684	     20	   3388	  27092	   69d4	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+15:00:43 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Drivers/flash/MT25QL.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Drivers/flash/MT25QL.d" -MT"Core/Drivers/flash/MT25QL.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Drivers/flash/MT25QL.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/MT25QL.c:9:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Drivers/flash/MT25QL.c: In function 'Read_ID':
+../Core/Drivers/flash/MT25QL.c:54:4: warning: assignment to 'uint8_t *' {aka 'unsigned char *'} from incompatible pointer type 'uint8_t (*)[20]' {aka 'unsigned char (*)[20]'} [-Wincompatible-pointer-types]
+   54 |  id=&data;
+      |    ^
+../Core/Drivers/flash/MT25QL.c: In function 'Read_Byte_4B':
+../Core/Drivers/flash/MT25QL.c:129:6: warning: assignment to 'uint8_t *' {aka 'unsigned char *'} from incompatible pointer type 'uint8_t (*)[5]' {aka 'unsigned char (*)[5]'} [-Wincompatible-pointer-types]
+  129 |  Cmd = &cmd;
+      |      ^
+At top level:
+../Core/Drivers/flash/MT25QL.c:674:13: warning: 'Write_Disable' defined but not used [-Wunused-function]
+  674 | static void Write_Disable(SPI_HandleTypeDef *SPI) {
+      |             ^~~~~~~~~~~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:142:23: warning: initializer-string for array of chars is too long
+  142 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:132:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  132 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:130:12: warning: unused variable 'temp' [-Wunused-variable]
+  130 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  22260	     20	   3388	  25668	   6444	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+15:01:28 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:142:23: warning: initializer-string for array of chars is too long
+  142 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:132:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  132 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  25344	     24	   3384	  28752	   7050	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+15:02:35 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:142:23: warning: initializer-string for array of chars is too long
+  142 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:132:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  132 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:130:12: warning: unused variable 'temp' [-Wunused-variable]
+  130 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  25348	     24	   3384	  28756	   7054	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+15:02:51 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-size   BBM_v0.elf 
+   text	   data	    bss	    dec	    hex	filename
+  25348	     24	   3384	  28756	   7054	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+15:05:03 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c:89:8: error: conflicting types for 'data'
+   89 |  char *data = "hello FLASH from ControllerTech\
+      |        ^~~~
+../Core/Src/main.c:68:11: note: previous declaration of 'data' was here
+   68 |   uint8_t data[20];
+      |           ^~~~
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:144:23: warning: initializer-string for array of chars is too long
+  144 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:189:4: warning: implicit declaration of function 'FM_Enable' [-Wimplicit-function-declaration]
+  189 |    FM_Enable(&hspi3);
+      |    ^~~~~~~~~
+../Core/Src/main.c:192:28: warning: pointer targets in passing argument 2 of 'HAL_SPI_Receive' differ in signedness [-Wpointer-sign]
+  192 |    HAL_SPI_Receive(&hspi3, data, 20, 1000);
+      |                            ^~~~
+      |                            |
+      |                            char *
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:398,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h:671:69: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'char *'
+  671 | HAL_StatusTypeDef HAL_SPI_Receive(SPI_HandleTypeDef *hspi, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                            ~~~~~~~~~^~~~~
+../Core/Src/main.c:194:4: warning: implicit declaration of function 'FM_Disable' [-Wimplicit-function-declaration]
+  194 |    FM_Disable(&hspi3);
+      |    ^~~~~~~~~~
+../Core/Src/main.c:134:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  134 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:132:12: warning: unused variable 'temp' [-Wunused-variable]
+  132 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+make: *** [Core/Src/subdir.mk:64: Core/Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:05:32 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:144:23: warning: initializer-string for array of chars is too long
+  144 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:189:4: warning: implicit declaration of function 'FM_Enable' [-Wimplicit-function-declaration]
+  189 |    FM_Enable(&hspi3);
+      |    ^~~~~~~~~
+../Core/Src/main.c:194:4: warning: implicit declaration of function 'FM_Disable' [-Wimplicit-function-declaration]
+  194 |    FM_Disable(&hspi3);
+      |    ^~~~~~~~~~
+../Core/Src/main.c:134:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  134 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:132:12: warning: unused variable 'temp' [-Wunused-variable]
+  132 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+d:\stm32cubeide_1.7.0\stm32cubeide\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346\tools\arm-none-eabi\bin\ld.exe: ./Core/Src/main.o: in function `main':
+C:/Users/sanga/STM32CubeIDE/s2s/BBM_v0/Debug/../Core/Src/main.c:189: undefined reference to `FM_Enable'
+d:\stm32cubeide_1.7.0\stm32cubeide\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346\tools\arm-none-eabi\bin\ld.exe: C:/Users/sanga/STM32CubeIDE/s2s/BBM_v0/Debug/../Core/Src/main.c:194: undefined reference to `FM_Disable'
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:67: BBM_v0.elf] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:06:21 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Drivers/flash/MT25QL.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Drivers/flash/MT25QL.d" -MT"Core/Drivers/flash/MT25QL.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Drivers/flash/MT25QL.o"
+arm-none-eabi-gcc "../Core/Drivers/flash/memory_addressing.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Drivers/flash/memory_addressing.d" -MT"Core/Drivers/flash/memory_addressing.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Drivers/flash/memory_addressing.o"
+../Core/Drivers/flash/memory_addressing.c:7:9: warning: #pragma once in main file
+    7 | #pragma once
+      |         ^~~~
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/MT25QL.c:9:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Drivers/flash/memory_addressing.c: In function 'TOGGLE_CS_PIN':
+../Core/Drivers/flash/memory_addressing.c:29:20: warning: passing argument 1 of 'HAL_GPIO_WritePin' from incompatible pointer type [-Wincompatible-pointer-types]
+   29 |  HAL_GPIO_WritePin(CS_GPIO_PORT, *CS_GPIO_PIN, *CS_STATE);
+      |                    ^~~~~~~~~~~~
+      |                    |
+      |                    uint8_t * {aka unsigned char *}
+../Core/Drivers/flash/MT25QL.c: In function 'Read_ID':
+../Core/Drivers/flash/MT25QL.c:54:4: warning: assignment to 'uint8_t *' {aka 'unsigned char *'} from incompatible pointer type 'uint8_t (*)[20]' {aka 'unsigned char (*)[20]'} [-Wincompatible-pointer-types]
+   54 |  id=&data;
+      |    ^
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:278,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/internal_flash.h:13,
+                 from ../Core/Drivers/flash/memory_addressing.c:8:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h:236:38: note: expected 'GPIO_TypeDef *' {aka 'struct <anonymous> *'} but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  236 | void HAL_GPIO_WritePin(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin, GPIO_PinState PinState);
+      |                        ~~~~~~~~~~~~~~^~~~~
+../Core/Drivers/flash/MT25QL.c: In function 'Read_Byte_4B':
+../Core/Drivers/flash/MT25QL.c:129:6: warning: assignment to 'uint8_t *' {aka 'unsigned char *'} from incompatible pointer type 'uint8_t (*)[5]' {aka 'unsigned char (*)[5]'} [-Wincompatible-pointer-types]
+  129 |  Cmd = &cmd;
+      |      ^
+../Core/Drivers/flash/memory_addressing.c: In function 'MUX_ENABLE':
+../Core/Drivers/flash/memory_addressing.c:41:16: warning: passing argument 1 of 'TOGGLE_CS_PIN' from incompatible pointer type [-Wincompatible-pointer-types]
+   41 |  TOGGLE_CS_PIN(SPI_MUX, CS_GPIO_PORT, CS_GPIO_PIN);
+      |                ^~~~~~~
+      |                |
+      |                SPI_HandleTypeDef * {aka struct __SPI_HandleTypeDef *}
+../Core/Src/main.c: In function 'main':
+../Core/Drivers/flash/memory_addressing.c:28:29: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'SPI_HandleTypeDef *' {aka 'struct __SPI_HandleTypeDef *'}
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                    ~~~~~~~~~^~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'MUX_DISABLE':
+../Core/Drivers/flash/memory_addressing.c:51:18: warning: passing argument 1 of 'TOGGLE_CS_PIN' from incompatible pointer type [-Wincompatible-pointer-types]
+   51 |    TOGGLE_CS_PIN(SPI_MUX, CS_GPIO_PORT, CS_GPIO_PIN);
+      |                  ^~~~~~~
+      |                  |
+      |                  SPI_HandleTypeDef * {aka struct __SPI_HandleTypeDef *}
+../Core/Src/main.c:144:23: warning: initializer-string for array of chars is too long
+  144 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+In file included from ../Core/Drivers/flash/MT25QL.c:9:
+../Core/Drivers/flash/MT25QL.c: At top level:
+../Core/Drivers/flash/memory_addressing.c:28:29: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'SPI_HandleTypeDef *' {aka 'struct __SPI_HandleTypeDef *'}
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                    ~~~~~~~~~^~~~~~~~~~~~
+../Core/Drivers/flash/MT25QL.h:198:13: warning: 'FM_Disnable' declared 'static' but never defined [-Wunused-function]
+  198 | static void FM_Disnable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SPI_TRANSMIT':
+../Core/Drivers/flash/memory_addressing.c:64:24: warning: passing argument 2 of 'HAL_SPI_Transmit' makes pointer from integer without a cast [-Wint-conversion]
+   64 |  HAL_SPI_Transmit(SPI, COMMAND, sizeof(COMMAND), 1000);
+      |                        ^~~~~~~
+      |                        |
+      |                        uint8_t {aka unsigned char}
+../Core/Src/main.c:194:4: warning: implicit declaration of function 'FM_Disable'; did you mean 'FM_Disnable'? [-Wimplicit-function-declaration]
+  194 |    FM_Disable(&hspi3);
+      |    ^~~~~~~~~~
+      |    FM_Disnable
+../Core/Src/main.c:134:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  134 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:132:12: warning: unused variable 'temp' [-Wunused-variable]
+  132 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:398,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/internal_flash.h:13,
+                 from ../Core/Drivers/flash/memory_addressing.c:8:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h:670:70: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t' {aka 'unsigned char'}
+  670 | HAL_StatusTypeDef HAL_SPI_Transmit(SPI_HandleTypeDef *hspi, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                             ~~~~~~~~~^~~~~
+../Core/Drivers/flash/MT25QL.c:674:13: warning: 'Write_Disable' defined but not used [-Wunused-function]
+  674 | static void Write_Disable(SPI_HandleTypeDef *SPI) {
+      |             ^~~~~~~~~~~~~
+In file included from ../Core/Src/main.c:40:
+../Core/Src/main.c: At top level:
+../Core/Drivers/flash/memory_addressing.c:65:43: warning: passing argument 3 of 'TOGGLE_CS_PIN' makes pointer from integer without a cast [-Wint-conversion]
+   65 |  TOGGLE_CS_PIN(CS_GPIO_PORT, CS_GPIO_PIN, 1);
+      |                                           ^
+      |                                           |
+      |                                           int
+../Core/Src/../../Core/Drivers/flash/MT25QL.h:197:13: warning: 'FM_Enable' used but never defined
+  197 | static void FM_Enable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:28:74: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'int'
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                                                                 ~~~~~~~~~^~~~~~~~
+../Core/Src/../../Core/Drivers/flash/MT25QL.h:198:13: warning: 'FM_Disnable' declared 'static' but never defined [-Wunused-function]
+  198 | static void FM_Disnable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SPI_RECEIVE':
+../Core/Drivers/flash/memory_addressing.c:77:22: warning: passing argument 2 of 'HAL_SPI_Receive' makes pointer from integer without a cast [-Wint-conversion]
+   77 | HAL_SPI_Receive(SPI, COMMAND, sizeof(COMMAND), 1000);
+      |                      ^~~~~~~
+      |                      |
+      |                      uint8_t {aka unsigned char}
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:398,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/internal_flash.h:13,
+                 from ../Core/Drivers/flash/memory_addressing.c:8:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h:671:69: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t' {aka 'unsigned char'}
+  671 | HAL_StatusTypeDef HAL_SPI_Receive(SPI_HandleTypeDef *hspi, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                            ~~~~~~~~~^~~~~
+In file included from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Inc/../../Core/Inc/variables.h:244:18: warning: passing argument 3 of 'TOGGLE_CS_PIN' makes pointer from integer without a cast [-Wint-conversion]
+  244 |  #define CS_HIGH 1
+      |                  ^
+      |                  |
+      |                  int
+../Core/Drivers/flash/memory_addressing.c:78:42: note: in expansion of macro 'CS_HIGH'
+   78 | TOGGLE_CS_PIN(CS_GPIO_PORT, CS_GPIO_PIN, CS_HIGH);
+      |                                          ^~~~~~~
+../Core/Drivers/flash/memory_addressing.c:28:74: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'int'
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                                                                 ~~~~~~~~~^~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SPI_TRANSMITRECEIVE':
+../Core/Drivers/flash/memory_addressing.c:91:31: warning: passing argument 2 of 'HAL_SPI_TransmitReceive' makes pointer from integer without a cast [-Wint-conversion]
+   91 |  HAL_SPI_TransmitReceive(SPI, COMMAND, DATA, sizeOfData, 1000);
+      |                               ^~~~~~~
+      |                               |
+      |                               uint8_t {aka unsigned char}
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:398,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/internal_flash.h:13,
+                 from ../Core/Drivers/flash/memory_addressing.c:8:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h:672:77: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t' {aka 'unsigned char'}
+  672 | HAL_StatusTypeDef HAL_SPI_TransmitReceive(SPI_HandleTypeDef *hspi, uint8_t *pTxData, uint8_t *pRxData, uint16_t Size,
+      |                                                                    ~~~~~~~~~^~~~~~~
+In file included from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Inc/../../Core/Inc/variables.h:244:18: warning: passing argument 3 of 'TOGGLE_CS_PIN' makes pointer from integer without a cast [-Wint-conversion]
+  244 |  #define CS_HIGH 1
+      |                  ^
+      |                  |
+      |                  int
+../Core/Drivers/flash/memory_addressing.c:92:43: note: in expansion of macro 'CS_HIGH'
+   92 |  TOGGLE_CS_PIN(CS_GPIO_PORT, CS_GPIO_PIN, CS_HIGH);
+      |                                           ^~~~~~~
+../Core/Drivers/flash/memory_addressing.c:28:74: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'int'
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                                                                 ~~~~~~~~~^~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'get_current_address':
+../Core/Drivers/flash/memory_addressing.c:130:57: warning: passing argument 2 of 'READ_FRM_INTERNAL_FLASH' from incompatible pointer type [-Wincompatible-pointer-types]
+  130 |  READ_FRM_INTERNAL_FLASH(INTERNAL_FLASH_SECTOR_ADDRESS, &read_buffer, 1);
+      |                                                         ^~~~~~~~~~~~
+      |                                                         |
+      |                                                         uint32_t * {aka long unsigned int *}
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:27:57: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint32_t *' {aka 'long unsigned int *'}
+   27 | void READ_FRM_INTERNAL_FLASH(uint32_t address, uint8_t *read_buff, uint32_t len);
+      |                                                ~~~~~~~~~^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:133:3: warning: implicit declaration of function 'ERASE_INTERNAL_FLASH'; did you mean 'ERASE_DATA_INTERNAL_FLASH'? [-Wimplicit-function-declaration]
+  133 |   ERASE_INTERNAL_FLASH(INTERNAL_FLASH_SECTOR_ADDRESS);
+      |   ^~~~~~~~~~~~~~~~~~~~
+      |   ERASE_DATA_INTERNAL_FLASH
+../Core/Drivers/flash/memory_addressing.c:135:66: warning: passing argument 3 of 'WRITE_TO_INTERNAL_FLASH' makes pointer from integer without a cast [-Wint-conversion]
+  135 |   WRITE_TO_INTERNAL_FLASH(sector, INTERNAL_FLASH_SECTOR_ADDRESS, EXTERNAL_FLASH_BLOCK_ADDRESS, 1);
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                  |
+      |                                                                  uint32_t {aka long unsigned int}
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:26:92: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint32_t' {aka 'long unsigned int'}
+   26 | HAL_StatusTypeDef WRITE_TO_INTERNAL_FLASH(uint32_t sector,uint32_t write_address, uint8_t *DATA, uint8_t data_len) ;
+      |                                                                                   ~~~~~~~~~^~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'CHECK_DATA_CONSISTENCY_FM':
+../Core/Drivers/flash/memory_addressing.c:150:41: warning: passing argument 2 of 'READ_FRM_INTERNAL_FLASH' makes pointer from integer without a cast [-Wint-conversion]
+  150 |  READ_FRM_INTERNAL_FLASH(block_address, read_main_fm_address, sizeof(read_main_fm_address));
+      |                                         ^~~~~~~~~~~~~~~~~~~~
+      |                                         |
+      |                                         uint32_t {aka long unsigned int}
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:27:57: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint32_t' {aka 'long unsigned int'}
+   27 | void READ_FRM_INTERNAL_FLASH(uint32_t address, uint8_t *read_buff, uint32_t len);
+      |                                                ~~~~~~~~~^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:151:41: warning: passing argument 2 of 'READ_FRM_INTERNAL_FLASH' makes pointer from integer without a cast [-Wint-conversion]
+  151 |  READ_FRM_INTERNAL_FLASH(block_address, read_shared_fm_address, sizeof(read_shared_fm_address));
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~
+      |                                         |
+      |                                         uint32_t {aka long unsigned int}
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:27:57: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint32_t' {aka 'long unsigned int'}
+   27 | void READ_FRM_INTERNAL_FLASH(uint32_t address, uint8_t *read_buff, uint32_t len);
+      |                                                ~~~~~~~~~^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'CHECK_EACH_ADDRESS_CONSISTENCY':
+../Core/Drivers/flash/memory_addressing.c:173:4: warning: implicit declaration of function 'TRANSFER_DATA_BETWEEN_FM' [-Wimplicit-function-declaration]
+  173 |    TRANSFER_DATA_BETWEEN_FM(1,FM_address,difference);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: At top level:
+../Core/Drivers/flash/memory_addressing.c:191:6: warning: conflicting types for 'TRANSFER_DATA_BETWEEN_FM'
+  191 | void TRANSFER_DATA_BETWEEN_FM(uint8_t choice, uint32_t address, uint32_t difference){
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:173:4: note: previous implicit declaration of 'TRANSFER_DATA_BETWEEN_FM' was here
+  173 |    TRANSFER_DATA_BETWEEN_FM(1,FM_address,difference);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'TRANSFER_DATA_BETWEEN_FM':
+../Core/Drivers/flash/memory_addressing.c:193:30: warning: variable 'SPI_FROM' set but not used [-Wunused-but-set-variable]
+  193 |  SPI_HandleTypeDef *SPI_TO, *SPI_FROM;
+      |                              ^~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:192:10: warning: unused variable 'data' [-Wunused-variable]
+  192 |  uint8_t data=0;
+      |          ^~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SAVE_HK_DATA':
+../Core/Drivers/flash/memory_addressing.c:276:3: warning: implicit declaration of function 'SAVE_DATA'; did you mean 'SAVE_HK_DATA'? [-Wimplicit-function-declaration]
+  276 |   SAVE_DATA(&MFM_SPI_HANDLETYPEDEF, &EXTERNAL_FLASH_BLOCK_ADDRESS,4, (int16_t)(SAT_IMU[row]<<8 | SAT_IMU[row+1]));
+      |   ^~~~~~~~~
+      |   SAVE_HK_DATA
+../Core/Drivers/flash/memory_addressing.c: At top level:
+../Core/Drivers/flash/memory_addressing.c:287:6: warning: conflicting types for 'SAVE_DATA'
+  287 | void SAVE_DATA(SPI_HandleTypeDef *SPI, uint32_t *address, uint8_t sector_size, int16_t *data){
+      |      ^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:276:3: note: previous implicit declaration of 'SAVE_DATA' was here
+  276 |   SAVE_DATA(&MFM_SPI_HANDLETYPEDEF, &EXTERNAL_FLASH_BLOCK_ADDRESS,4, (int16_t)(SAT_IMU[row]<<8 | SAT_IMU[row+1]));
+      |   ^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SAVE_DATA':
+../Core/Drivers/flash/memory_addressing.c:289:23: warning: passing argument 2 of 'Sector_Erase_4B' makes integer from pointer without a cast [-Wint-conversion]
+  289 |  Sector_Erase_4B(SPI, address, sector_size);
+      |                       ^~~~~~~
+      |                       |
+      |                       uint32_t * {aka long unsigned int *}
+In file included from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Drivers/flash/MT25QL.h:163:57: note: expected 'uint32_t' {aka 'long unsigned int'} but argument is of type 'uint32_t *' {aka 'long unsigned int *'}
+  163 | uint8_t Sector_Erase_4B(SPI_HandleTypeDef *SPI,uint32_t address, uint8_t sector_size);
+      |                                                ~~~~~~~~~^~~~~~~
+../Core/Drivers/flash/memory_addressing.c:290:21: warning: passing argument 2 of 'Byte_Write_4B' makes integer from pointer without a cast [-Wint-conversion]
+  290 |  Byte_Write_4B(SPI, address, data);
+      |                     ^~~~~~~
+      |                     |
+      |                     uint32_t * {aka long unsigned int *}
+In file included from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Drivers/flash/MT25QL.h:159:52: note: expected 'uint32_t' {aka 'long unsigned int'} but argument is of type 'uint32_t *' {aka 'long unsigned int *'}
+  159 | void Byte_Write_4B(SPI_HandleTypeDef *SPI,uint32_t address, uint8_t
+      |                                           ~~~~~~~~~^~~~~~~
+../Core/Drivers/flash/memory_addressing.c:290:30: warning: passing argument 3 of 'Byte_Write_4B' makes integer from pointer without a cast [-Wint-conversion]
+  290 |  Byte_Write_4B(SPI, address, data);
+      |                              ^~~~
+      |                              |
+      |                              int16_t * {aka short int *}
+In file included from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Drivers/flash/MT25QL.h:160:3: note: expected 'uint8_t' {aka 'unsigned char'} but argument is of type 'int16_t *' {aka 'short int *'}
+  159 | void Byte_Write_4B(SPI_HandleTypeDef *SPI,uint32_t address, uint8_t
+      |                                                             ~~~~~~~
+  160 |   data);
+      |   ^~~~
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Drivers/flash/memory_addressing.c: At top level:
+../Core/Inc/internal_flash.h:25:17: warning: 'GetSector' declared 'static' but never defined [-Wunused-function]
+   25 | static uint32_t GetSector(uint32_t Address);
+      |                 ^~~~~~~~~
+In file included from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Drivers/flash/MT25QL.h:197:13: warning: 'FM_Enable' declared 'static' but never defined [-Wunused-function]
+  197 | static void FM_Enable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~
+../Core/Drivers/flash/MT25QL.h:198:13: warning: 'FM_Disnable' declared 'static' but never defined [-Wunused-function]
+  198 | static void FM_Disnable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+d:\stm32cubeide_1.7.0\stm32cubeide\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346\tools\arm-none-eabi\bin\ld.exe: ./Core/Src/main.o: in function `main':
+C:/Users/sanga/STM32CubeIDE/s2s/BBM_v0/Debug/../Core/Src/main.c:189: undefined reference to `FM_Enable'
+d:\stm32cubeide_1.7.0\stm32cubeide\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346\tools\arm-none-eabi\bin\ld.exe: C:/Users/sanga/STM32CubeIDE/s2s/BBM_v0/Debug/../Core/Src/main.c:194: undefined reference to `FM_Disable'
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:67: BBM_v0.elf] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:06:27 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Drivers/flash/MT25QL.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Drivers/flash/MT25QL.d" -MT"Core/Drivers/flash/MT25QL.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Drivers/flash/MT25QL.o"
+arm-none-eabi-gcc "../Core/Drivers/flash/memory_addressing.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Drivers/flash/memory_addressing.d" -MT"Core/Drivers/flash/memory_addressing.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Drivers/flash/memory_addressing.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/MT25QL.c:9:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Drivers/flash/memory_addressing.c:7:9: warning: #pragma once in main file
+    7 | #pragma once
+      |         ^~~~
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:144:23: warning: initializer-string for array of chars is too long
+  144 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:134:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  134 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:132:12: warning: unused variable 'temp' [-Wunused-variable]
+  132 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+In file included from ../Core/Src/main.c:40:
+../Core/Src/main.c: At top level:
+../Core/Src/../../Core/Drivers/flash/MT25QL.h:197:13: warning: 'FM_Enable' used but never defined
+  197 | static void FM_Enable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~
+../Core/Src/../../Core/Drivers/flash/MT25QL.h:198:13: warning: 'FM_Disable' used but never defined
+  198 | static void FM_Disable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~~
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Drivers/flash/MT25QL.c: In function 'Read_ID':
+../Core/Drivers/flash/MT25QL.c:54:4: warning: assignment to 'uint8_t *' {aka 'unsigned char *'} from incompatible pointer type 'uint8_t (*)[20]' {aka 'unsigned char (*)[20]'} [-Wincompatible-pointer-types]
+   54 |  id=&data;
+      |    ^
+../Core/Drivers/flash/MT25QL.c: In function 'Read_Byte_4B':
+../Core/Drivers/flash/MT25QL.c:129:6: warning: assignment to 'uint8_t *' {aka 'unsigned char *'} from incompatible pointer type 'uint8_t (*)[5]' {aka 'unsigned char (*)[5]'} [-Wincompatible-pointer-types]
+  129 |  Cmd = &cmd;
+      |      ^
+At top level:
+../Core/Drivers/flash/MT25QL.c:674:13: warning: 'Write_Disable' defined but not used [-Wunused-function]
+  674 | static void Write_Disable(SPI_HandleTypeDef *SPI) {
+      |             ^~~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'TOGGLE_CS_PIN':
+../Core/Drivers/flash/memory_addressing.c:29:20: warning: passing argument 1 of 'HAL_GPIO_WritePin' from incompatible pointer type [-Wincompatible-pointer-types]
+   29 |  HAL_GPIO_WritePin(CS_GPIO_PORT, *CS_GPIO_PIN, *CS_STATE);
+      |                    ^~~~~~~~~~~~
+      |                    |
+      |                    uint8_t * {aka unsigned char *}
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:278,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/internal_flash.h:13,
+                 from ../Core/Drivers/flash/memory_addressing.c:8:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h:236:38: note: expected 'GPIO_TypeDef *' {aka 'struct <anonymous> *'} but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  236 | void HAL_GPIO_WritePin(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin, GPIO_PinState PinState);
+      |                        ~~~~~~~~~~~~~~^~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'MUX_ENABLE':
+../Core/Drivers/flash/memory_addressing.c:41:16: warning: passing argument 1 of 'TOGGLE_CS_PIN' from incompatible pointer type [-Wincompatible-pointer-types]
+   41 |  TOGGLE_CS_PIN(SPI_MUX, CS_GPIO_PORT, CS_GPIO_PIN);
+      |                ^~~~~~~
+      |                |
+      |                SPI_HandleTypeDef * {aka struct __SPI_HandleTypeDef *}
+../Core/Drivers/flash/memory_addressing.c:28:29: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'SPI_HandleTypeDef *' {aka 'struct __SPI_HandleTypeDef *'}
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                    ~~~~~~~~~^~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'MUX_DISABLE':
+../Core/Drivers/flash/memory_addressing.c:51:18: warning: passing argument 1 of 'TOGGLE_CS_PIN' from incompatible pointer type [-Wincompatible-pointer-types]
+   51 |    TOGGLE_CS_PIN(SPI_MUX, CS_GPIO_PORT, CS_GPIO_PIN);
+      |                  ^~~~~~~
+      |                  |
+      |                  SPI_HandleTypeDef * {aka struct __SPI_HandleTypeDef *}
+../Core/Drivers/flash/memory_addressing.c:28:29: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'SPI_HandleTypeDef *' {aka 'struct __SPI_HandleTypeDef *'}
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                    ~~~~~~~~~^~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SPI_TRANSMIT':
+../Core/Drivers/flash/memory_addressing.c:64:24: warning: passing argument 2 of 'HAL_SPI_Transmit' makes pointer from integer without a cast [-Wint-conversion]
+   64 |  HAL_SPI_Transmit(SPI, COMMAND, sizeof(COMMAND), 1000);
+      |                        ^~~~~~~
+      |                        |
+      |                        uint8_t {aka unsigned char}
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:398,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/internal_flash.h:13,
+                 from ../Core/Drivers/flash/memory_addressing.c:8:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h:670:70: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t' {aka 'unsigned char'}
+  670 | HAL_StatusTypeDef HAL_SPI_Transmit(SPI_HandleTypeDef *hspi, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                             ~~~~~~~~~^~~~~
+../Core/Drivers/flash/memory_addressing.c:65:43: warning: passing argument 3 of 'TOGGLE_CS_PIN' makes pointer from integer without a cast [-Wint-conversion]
+   65 |  TOGGLE_CS_PIN(CS_GPIO_PORT, CS_GPIO_PIN, 1);
+      |                                           ^
+      |                                           |
+      |                                           int
+../Core/Drivers/flash/memory_addressing.c:28:74: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'int'
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                                                                 ~~~~~~~~~^~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SPI_RECEIVE':
+../Core/Drivers/flash/memory_addressing.c:77:22: warning: passing argument 2 of 'HAL_SPI_Receive' makes pointer from integer without a cast [-Wint-conversion]
+   77 | HAL_SPI_Receive(SPI, COMMAND, sizeof(COMMAND), 1000);
+      |                      ^~~~~~~
+      |                      |
+      |                      uint8_t {aka unsigned char}
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:398,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/internal_flash.h:13,
+                 from ../Core/Drivers/flash/memory_addressing.c:8:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h:671:69: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t' {aka 'unsigned char'}
+  671 | HAL_StatusTypeDef HAL_SPI_Receive(SPI_HandleTypeDef *hspi, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                            ~~~~~~~~~^~~~~
+In file included from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Inc/../../Core/Inc/variables.h:244:18: warning: passing argument 3 of 'TOGGLE_CS_PIN' makes pointer from integer without a cast [-Wint-conversion]
+  244 |  #define CS_HIGH 1
+      |                  ^
+      |                  |
+      |                  int
+../Core/Drivers/flash/memory_addressing.c:78:42: note: in expansion of macro 'CS_HIGH'
+   78 | TOGGLE_CS_PIN(CS_GPIO_PORT, CS_GPIO_PIN, CS_HIGH);
+      |                                          ^~~~~~~
+../Core/Drivers/flash/memory_addressing.c:28:74: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'int'
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                                                                 ~~~~~~~~~^~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SPI_TRANSMITRECEIVE':
+../Core/Drivers/flash/memory_addressing.c:91:31: warning: passing argument 2 of 'HAL_SPI_TransmitReceive' makes pointer from integer without a cast [-Wint-conversion]
+   91 |  HAL_SPI_TransmitReceive(SPI, COMMAND, DATA, sizeOfData, 1000);
+      |                               ^~~~~~~
+      |                               |
+      |                               uint8_t {aka unsigned char}
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:398,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/internal_flash.h:13,
+                 from ../Core/Drivers/flash/memory_addressing.c:8:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h:672:77: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t' {aka 'unsigned char'}
+  672 | HAL_StatusTypeDef HAL_SPI_TransmitReceive(SPI_HandleTypeDef *hspi, uint8_t *pTxData, uint8_t *pRxData, uint16_t Size,
+      |                                                                    ~~~~~~~~~^~~~~~~
+In file included from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Inc/../../Core/Inc/variables.h:244:18: warning: passing argument 3 of 'TOGGLE_CS_PIN' makes pointer from integer without a cast [-Wint-conversion]
+  244 |  #define CS_HIGH 1
+      |                  ^
+      |                  |
+      |                  int
+../Core/Drivers/flash/memory_addressing.c:92:43: note: in expansion of macro 'CS_HIGH'
+   92 |  TOGGLE_CS_PIN(CS_GPIO_PORT, CS_GPIO_PIN, CS_HIGH);
+      |                                           ^~~~~~~
+../Core/Drivers/flash/memory_addressing.c:28:74: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'int'
+   28 | void TOGGLE_CS_PIN(uint8_t *CS_GPIO_PORT, uint8_t *CS_GPIO_PIN, uint8_t *CS_STATE){
+      |                                                                 ~~~~~~~~~^~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'get_current_address':
+../Core/Drivers/flash/memory_addressing.c:130:57: warning: passing argument 2 of 'READ_FRM_INTERNAL_FLASH' from incompatible pointer type [-Wincompatible-pointer-types]
+  130 |  READ_FRM_INTERNAL_FLASH(INTERNAL_FLASH_SECTOR_ADDRESS, &read_buffer, 1);
+      |                                                         ^~~~~~~~~~~~
+      |                                                         |
+      |                                                         uint32_t * {aka long unsigned int *}
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:27:57: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint32_t *' {aka 'long unsigned int *'}
+   27 | void READ_FRM_INTERNAL_FLASH(uint32_t address, uint8_t *read_buff, uint32_t len);
+      |                                                ~~~~~~~~~^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:133:3: warning: implicit declaration of function 'ERASE_INTERNAL_FLASH'; did you mean 'ERASE_DATA_INTERNAL_FLASH'? [-Wimplicit-function-declaration]
+  133 |   ERASE_INTERNAL_FLASH(INTERNAL_FLASH_SECTOR_ADDRESS);
+      |   ^~~~~~~~~~~~~~~~~~~~
+      |   ERASE_DATA_INTERNAL_FLASH
+../Core/Drivers/flash/memory_addressing.c:135:66: warning: passing argument 3 of 'WRITE_TO_INTERNAL_FLASH' makes pointer from integer without a cast [-Wint-conversion]
+  135 |   WRITE_TO_INTERNAL_FLASH(sector, INTERNAL_FLASH_SECTOR_ADDRESS, EXTERNAL_FLASH_BLOCK_ADDRESS, 1);
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                  |
+      |                                                                  uint32_t {aka long unsigned int}
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:26:92: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint32_t' {aka 'long unsigned int'}
+   26 | HAL_StatusTypeDef WRITE_TO_INTERNAL_FLASH(uint32_t sector,uint32_t write_address, uint8_t *DATA, uint8_t data_len) ;
+      |                                                                                   ~~~~~~~~~^~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'CHECK_DATA_CONSISTENCY_FM':
+../Core/Drivers/flash/memory_addressing.c:150:41: warning: passing argument 2 of 'READ_FRM_INTERNAL_FLASH' makes pointer from integer without a cast [-Wint-conversion]
+  150 |  READ_FRM_INTERNAL_FLASH(block_address, read_main_fm_address, sizeof(read_main_fm_address));
+      |                                         ^~~~~~~~~~~~~~~~~~~~
+      |                                         |
+      |                                         uint32_t {aka long unsigned int}
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:27:57: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint32_t' {aka 'long unsigned int'}
+   27 | void READ_FRM_INTERNAL_FLASH(uint32_t address, uint8_t *read_buff, uint32_t len);
+      |                                                ~~~~~~~~~^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:151:41: warning: passing argument 2 of 'READ_FRM_INTERNAL_FLASH' makes pointer from integer without a cast [-Wint-conversion]
+  151 |  READ_FRM_INTERNAL_FLASH(block_address, read_shared_fm_address, sizeof(read_shared_fm_address));
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~
+      |                                         |
+      |                                         uint32_t {aka long unsigned int}
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Inc/internal_flash.h:27:57: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint32_t' {aka 'long unsigned int'}
+   27 | void READ_FRM_INTERNAL_FLASH(uint32_t address, uint8_t *read_buff, uint32_t len);
+      |                                                ~~~~~~~~~^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'CHECK_EACH_ADDRESS_CONSISTENCY':
+../Core/Drivers/flash/memory_addressing.c:173:4: warning: implicit declaration of function 'TRANSFER_DATA_BETWEEN_FM' [-Wimplicit-function-declaration]
+  173 |    TRANSFER_DATA_BETWEEN_FM(1,FM_address,difference);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: At top level:
+../Core/Drivers/flash/memory_addressing.c:191:6: warning: conflicting types for 'TRANSFER_DATA_BETWEEN_FM'
+  191 | void TRANSFER_DATA_BETWEEN_FM(uint8_t choice, uint32_t address, uint32_t difference){
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:173:4: note: previous implicit declaration of 'TRANSFER_DATA_BETWEEN_FM' was here
+  173 |    TRANSFER_DATA_BETWEEN_FM(1,FM_address,difference);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'TRANSFER_DATA_BETWEEN_FM':
+../Core/Drivers/flash/memory_addressing.c:193:30: warning: variable 'SPI_FROM' set but not used [-Wunused-but-set-variable]
+  193 |  SPI_HandleTypeDef *SPI_TO, *SPI_FROM;
+      |                              ^~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:192:10: warning: unused variable 'data' [-Wunused-variable]
+  192 |  uint8_t data=0;
+      |          ^~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SAVE_HK_DATA':
+../Core/Drivers/flash/memory_addressing.c:276:3: warning: implicit declaration of function 'SAVE_DATA'; did you mean 'SAVE_HK_DATA'? [-Wimplicit-function-declaration]
+  276 |   SAVE_DATA(&MFM_SPI_HANDLETYPEDEF, &EXTERNAL_FLASH_BLOCK_ADDRESS,4, (int16_t)(SAT_IMU[row]<<8 | SAT_IMU[row+1]));
+      |   ^~~~~~~~~
+      |   SAVE_HK_DATA
+../Core/Drivers/flash/memory_addressing.c: At top level:
+../Core/Drivers/flash/memory_addressing.c:287:6: warning: conflicting types for 'SAVE_DATA'
+  287 | void SAVE_DATA(SPI_HandleTypeDef *SPI, uint32_t *address, uint8_t sector_size, int16_t *data){
+      |      ^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c:276:3: note: previous implicit declaration of 'SAVE_DATA' was here
+  276 |   SAVE_DATA(&MFM_SPI_HANDLETYPEDEF, &EXTERNAL_FLASH_BLOCK_ADDRESS,4, (int16_t)(SAT_IMU[row]<<8 | SAT_IMU[row+1]));
+      |   ^~~~~~~~~
+../Core/Drivers/flash/memory_addressing.c: In function 'SAVE_DATA':
+../Core/Drivers/flash/memory_addressing.c:289:23: warning: passing argument 2 of 'Sector_Erase_4B' makes integer from pointer without a cast [-Wint-conversion]
+  289 |  Sector_Erase_4B(SPI, address, sector_size);
+      |                       ^~~~~~~
+      |                       |
+      |                       uint32_t * {aka long unsigned int *}
+In file included from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Drivers/flash/MT25QL.h:163:57: note: expected 'uint32_t' {aka 'long unsigned int'} but argument is of type 'uint32_t *' {aka 'long unsigned int *'}
+  163 | uint8_t Sector_Erase_4B(SPI_HandleTypeDef *SPI,uint32_t address, uint8_t sector_size);
+      |                                                ~~~~~~~~~^~~~~~~
+../Core/Drivers/flash/memory_addressing.c:290:21: warning: passing argument 2 of 'Byte_Write_4B' makes integer from pointer without a cast [-Wint-conversion]
+  290 |  Byte_Write_4B(SPI, address, data);
+      |                     ^~~~~~~
+      |                     |
+      |                     uint32_t * {aka long unsigned int *}
+In file included from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Drivers/flash/MT25QL.h:159:52: note: expected 'uint32_t' {aka 'long unsigned int'} but argument is of type 'uint32_t *' {aka 'long unsigned int *'}
+  159 | void Byte_Write_4B(SPI_HandleTypeDef *SPI,uint32_t address, uint8_t
+      |                                           ~~~~~~~~~^~~~~~~
+../Core/Drivers/flash/memory_addressing.c:290:30: warning: passing argument 3 of 'Byte_Write_4B' makes integer from pointer without a cast [-Wint-conversion]
+  290 |  Byte_Write_4B(SPI, address, data);
+      |                              ^~~~
+      |                              |
+      |                              int16_t * {aka short int *}
+In file included from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Drivers/flash/MT25QL.h:160:3: note: expected 'uint8_t' {aka 'unsigned char'} but argument is of type 'int16_t *' {aka 'short int *'}
+  159 | void Byte_Write_4B(SPI_HandleTypeDef *SPI,uint32_t address, uint8_t
+      |                                                             ~~~~~~~
+  160 |   data);
+      |   ^~~~
+In file included from ../Core/Drivers/flash/memory_addressing.c:8:
+../Core/Drivers/flash/memory_addressing.c: At top level:
+../Core/Inc/internal_flash.h:25:17: warning: 'GetSector' declared 'static' but never defined [-Wunused-function]
+   25 | static uint32_t GetSector(uint32_t Address);
+      |                 ^~~~~~~~~
+In file included from ../Core/Drivers/flash/memory_addressing.c:9:
+../Core/Drivers/flash/MT25QL.h:197:13: warning: 'FM_Enable' declared 'static' but never defined [-Wunused-function]
+  197 | static void FM_Enable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~
+../Core/Drivers/flash/MT25QL.h:198:13: warning: 'FM_Disable' declared 'static' but never defined [-Wunused-function]
+  198 | static void FM_Disable(SPI_HandleTypeDef *SPI) ;
+      |             ^~~~~~~~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+d:\stm32cubeide_1.7.0\stm32cubeide\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346\tools\arm-none-eabi\bin\ld.exe: ./Core/Src/main.o: in function `main':
+C:/Users/sanga/STM32CubeIDE/s2s/BBM_v0/Debug/../Core/Src/main.c:189: undefined reference to `FM_Enable'
+d:\stm32cubeide_1.7.0\stm32cubeide\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346\tools\arm-none-eabi\bin\ld.exe: C:/Users/sanga/STM32CubeIDE/s2s/BBM_v0/Debug/../Core/Src/main.c:194: undefined reference to `FM_Disable'
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:67: BBM_v0.elf] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:07:08 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Drivers/flash/MT25QL.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Drivers/flash/MT25QL.d" -MT"Core/Drivers/flash/MT25QL.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Drivers/flash/MT25QL.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Drivers/flash/MT25QL.c:9:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Drivers/flash/MT25QL.c: In function 'Read_ID':
+../Core/Drivers/flash/MT25QL.c:54:4: warning: assignment to 'uint8_t *' {aka 'unsigned char *'} from incompatible pointer type 'uint8_t (*)[20]' {aka 'unsigned char (*)[20]'} [-Wincompatible-pointer-types]
+   54 |  id=&data;
+      |    ^
+../Core/Drivers/flash/MT25QL.c: In function 'Read_Byte_4B':
+../Core/Drivers/flash/MT25QL.c:129:6: warning: assignment to 'uint8_t *' {aka 'unsigned char *'} from incompatible pointer type 'uint8_t (*)[5]' {aka 'unsigned char (*)[5]'} [-Wincompatible-pointer-types]
+  129 |  Cmd = &cmd;
+      |      ^
+At top level:
+../Core/Drivers/flash/MT25QL.c:674:13: warning: 'Write_Disable' defined but not used [-Wunused-function]
+  674 | static void Write_Disable(SPI_HandleTypeDef *SPI) {
+      |             ^~~~~~~~~~~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+d:\stm32cubeide_1.7.0\stm32cubeide\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346\tools\arm-none-eabi\bin\ld.exe: ./Core/Src/main.o: in function `main':
+C:/Users/sanga/STM32CubeIDE/s2s/BBM_v0/Debug/../Core/Src/main.c:189: undefined reference to `FM_Enable'
+d:\stm32cubeide_1.7.0\stm32cubeide\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.9-2020-q2-update.win32_2.0.0.202105311346\tools\arm-none-eabi\bin\ld.exe: C:/Users/sanga/STM32CubeIDE/s2s/BBM_v0/Debug/../Core/Src/main.c:194: undefined reference to `FM_Disable'
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:67: BBM_v0.elf] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+15:07:53 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:164:23: warning: initializer-string for array of chars is too long
+  164 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:154:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  154 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:152:12: warning: unused variable 'temp' [-Wunused-variable]
+  152 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  25576	     24	   3408	  29008	   7150	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+15:07:59 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-size   BBM_v0.elf 
+   text	   data	    bss	    dec	    hex	filename
+  25576	     24	   3408	  29008	   7150	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+15:09:12 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:164:23: warning: initializer-string for array of chars is too long
+  164 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:154:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  154 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:152:12: warning: unused variable 'temp' [-Wunused-variable]
+  152 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  25568	     24	   3408	  29000	   7148	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+15:11:28 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:168:23: warning: initializer-string for array of chars is too long
+  168 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:158:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  158 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:156:12: warning: unused variable 'temp' [-Wunused-variable]
+  156 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  25480	     24	   3408	  28912	   70f0	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+15:12:11 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:40:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:168:23: warning: initializer-string for array of chars is too long
+  168 |   uint8_t pData[10] = "OBC running";
+      |                       ^~~~~~~~~~~~~
+../Core/Src/main.c:158:11: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  158 |   uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |           ^~~~~~~~~~~~
+../Core/Src/main.c:156:12: warning: unused variable 'temp' [-Wunused-variable]
+  156 |   uint32_t temp = 0x000A016;
+      |            ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  25480	     24	   3408	  28912	   70f0	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 
+15:18:24 **** Incremental Build of configuration Debug for project BBM_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:113:1: warning: multi-line comment [-Wcomment]
+  113 | // char *data = "hello FLASH from ControllerTech\
+      | ^
+In file included from ../Core/Inc/../../Core/Inc/variables.h:10,
+                 from ../Core/Src/../../Core/Drivers/flash/MT25QL.h:17,
+                 from ../Core/Src/main.c:403:
+../Core/Inc/../../Core/Inc/adc_function.h:8: warning: ignoring #pragma   [-Wunknown-pragmas]
+    8 | #pragma
+      | 
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:516:25: warning: initializer-string for array of chars is too long
+  516 |     uint8_t pData[10] = "OBC running";
+      |                         ^~~~~~~~~~~~~
+../Core/Src/main.c:506:13: warning: unused variable 'HK_Data_Buff' [-Wunused-variable]
+  506 |     uint8_t HK_Data_Buff[10]={222,221,220,4,5,6,7,8,9};
+      |             ^~~~~~~~~~~~
+../Core/Src/main.c:504:14: warning: unused variable 'temp' [-Wunused-variable]
+  504 |     uint32_t temp = 0x000A016;
+      |              ^~~~
+arm-none-eabi-gcc -o "BBM_v0.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\sanga\STM32CubeIDE\s2s\BBM_v0\STM32F427AIHX_FLASH.ld" --specs=nosys.specs -Wl,-Map="BBM_v0.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: BBM_v0.elf
+ 
+arm-none-eabi-size   BBM_v0.elf 
+arm-none-eabi-objdump -h -S  BBM_v0.elf  > "BBM_v0.list"
+arm-none-eabi-objcopy  -O binary  BBM_v0.elf  "BBM_v0.bin"
+   text	   data	    bss	    dec	    hex	filename
+  25488	     24	   3408	  28920	   70f8	BBM_v0.elf
+Finished building: default.size.stdout
+ 
+Finished building: BBM_v0.bin
+ 
+Finished building: BBM_v0.list
+ 

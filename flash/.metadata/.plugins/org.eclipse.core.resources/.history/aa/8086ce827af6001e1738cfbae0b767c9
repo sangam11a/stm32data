@@ -1,0 +1,125 @@
+/*
+ * mt25ql.cpp
+ *
+ *  Created on: Apr 9, 2024
+ *      Author: sanga
+ */
+
+#include "mt25ql.h"
+
+mt25ql::mt25ql() {
+	// TODO Auto-generated constructor stub
+
+}
+
+mt25ql::~mt25ql() {
+	// TODO Auto-generated destructor stub
+}
+
+
+/*
+ * @brief	to read the FM identification data
+ *
+ * @param	SPI			pointer to the handle of SPI connected to Flash from which to read data
+ * @param	*rxData		typedef pointer to the data to be read
+ *
+ * @retval	20 bytes of specific data can be read
+ */
+void mt25ql::Read_ID(SPI_HandleTypeDef *SPI){
+	uint8_t cmd = READ_ID;
+	uint8_t data[20];
+//	FM_Enable(SPI);
+	HAL_Delay(1);
+	HAL_SPI_Transmit(SPI, &cmd, 1, 300);
+	HAL_SPI_Receive(SPI, data, 20, 1000);
+	HAL_Delay(1);
+//	FM_Disable(SPI);
+	HAL_Delay(500);
+//	buff.MAN_ID = data[0];
+//	buff.M_TYPE = data[1];
+//	buff.M_CAP = data[2];
+//	buff.REM_BYTES = data[3];
+//	buff.EXT_ID = data[4];
+//	buff.DEV_INFO = data[5];
+//	for (int i = 6; i < 20; i++) {
+//		buff.UID[i] = data[i];
+//	}
+//	memcpy(&buff, data, 20);
+//	*rxData = buff;
+	return;
+}
+
+/*
+ * @brief  use 4-byte addressing mode for flash operation
+ *
+ * @param	uint8_t flag to specify weather to enter 4-byte mode or exit 4-byte mode
+ * 			0: exit 4-byte addresssing mode [to 3-BYTE mode]
+ * 			1: enter 4-byte addressing mode
+ * @retval	none
+ *
+ */
+void mt25ql::ADDRESSING_MODE(SPI_HandleTypeDef *SPI, uint8_t mode){
+
+}
+
+
+void mt25ql::CS_LOW(GPIO_TypeDef *GPIO_PORT, uint16_t GPIO_PIN){
+	HAL_GPIO_WritePin(GPIO_PORT, GPIO_PIN, GPIO_PIN_RESET);
+}
+
+void mt25ql::CS_HIGH(GPIO_TypeDef *GPIO_PORT, uint16_t GPIO_PIN){
+	HAL_GPIO_WritePin(GPIO_PORT, GPIO_PIN, GPIO_PIN_SET);
+}
+
+void mt25ql::SPI_Operation(SPI_HandleTypeDef *SPI, uint8_t cmd, uint32_t address, GPIO_TypeDef *GPIO_PORT, uint16_t GPIO_PIN, SPI_OPERATIONS spi_operations, uint8_t *data_buffer, uint8_t addressing_mode){
+	uint8_t command[addressing_mode];
+
+	CS_LOW(GPIO_PORT, GPIO_PIN);
+	HAL_Delay(2);
+	for(int i =0 ;i < addressing_mode-1; i++ ){
+		command[i] = (uint8_t) (address >> 8* (addressing_mode - i - 1) & 0xff );
+	}
+	switch(spi_operations){
+		case SPI_READ: command[0] = cmd;
+						for(int i =1 ;i < addressing_mode; i++ ){
+							command[i] = (uint8_t) (address >> 8 * (addressing_mode - i - 1) & 0xff );
+						}
+						HAL_SPI_Transmit(SPI, command, sizeof(command), 100);
+					    HAL_SPI_Receive(SPI, data_buffer, sizeof(data_buffer), 200);
+					   break;
+		case SPI_WRITE:
+						HAL_SPI_Transmit(SPI, &cmd, 1, 100);
+						HAL_SPI_Transmit(SPI, command, sizeof(command), 200);
+						HAL_SPI_Transmit(SPI, (uint8_t*)data_buffer, sizeof(data_buffer), 200);
+					break;
+		case SPI_ERASE:HAL_SPI_Transmit(SPI, &cmd, 1, 100);
+						HAL_SPI_Transmit(SPI, command, sizeof(command), 200);
+					break;
+	}
+	CS_HIGH(GPIO_PORT,GPIO_PIN);
+	HAL_Delay(2);
+}
+
+
+void mt25ql::FM_Enable(SPI_HandleTypeDef *SPI) {
+	if (SPI == &MAIN_FM_SPI) {
+		HAL_GPIO_WritePin(GPIOD, GPIO_PIN_0, GPIO_PIN_RESET);
+		HAL_Delay(1);
+	} else if (SPI == &SHARED_FM_SPI) {
+		HAL_GPIO_WritePin(GPIOE, GPIO_PIN_3, GPIO_PIN_RESET);
+		HAL_Delay(1);
+	}
+}
+
+void mt25ql::FM_Disable(SPI_HandleTypeDef *SPI) {
+	if (SPI == &MAIN_FM_SPI) {
+		HAL_GPIO_WritePin(GPIOD, GPIO_PIN_0, GPIO_PIN_SET);
+		HAL_Delay(1);
+	} else if (SPI == &SHARED_FM_SPI) {
+		HAL_GPIO_WritePin(GPIOE, GPIO_PIN_3, GPIO_PIN_SET);
+		HAL_Delay(1);
+	}
+
+}
+
+

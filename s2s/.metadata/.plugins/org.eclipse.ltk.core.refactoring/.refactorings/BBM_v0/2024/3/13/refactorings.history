@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;BBM_v0/memory_operations/user_function.c&apos; to &apos;user_functions.c&apos;" description="Rename resource &apos;user_function.c&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="memory_operations/user_function.c" name="user_functions.c" stamp="1711644749370" updateReferences="true"/>
+</session>

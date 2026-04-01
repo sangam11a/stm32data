@@ -1,0 +1,14 @@
+mpu.c:21:6:select_full_range_accelerator	16	static
+mpu.c:38:6:gpio_toggle	16	static
+mpu.c:43:6:readRegister	16	static
+mpu.c:47:6:writeRegister	16	static
+mpu.c:53:9:whoAmI	8	static
+mpu.c:61:9:SPIx_WriteRead	32	static
+mpu.c:72:6:MPU_SPI_Write	16	static
+mpu.c:83:6:MPU_SPI_Read	24	static
+mpu.c:91:6:Read_IMU_Data	16	static
+mpu.c:114:9:MPU_begin	16	static
+mpu.c:136:9:LIS3MDL_begin	24	static
+mpu.c:157:6:IMU_read_register	16	static
+mpu.c:166:6:IMU_write_register	16	static
+mpu.c:174:6:HouseKeeping	16	static

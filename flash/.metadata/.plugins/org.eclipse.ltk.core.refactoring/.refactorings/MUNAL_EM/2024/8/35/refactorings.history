@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;MUNAL_EM/Core/Src/USR_FUNCTIONS.c&apos; to &apos;USR_FUNCTIONS_edited.c&apos;" description="Rename resource &apos;USR_FUNCTIONS.c&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Src/USR_FUNCTIONS.c" name="USR_FUNCTIONS_edited.c" stamp="1724897990535" updateReferences="true"/>
+</session>

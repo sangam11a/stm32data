@@ -1,0 +1,20 @@
+18:17:56 **** Incremental Build of configuration Debug for project phi ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "phi.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\sanga\STM32CubeIDE\workspace_1.7.0\phi\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="phi.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: phi.elf
+ 
+arm-none-eabi-size   phi.elf 
+arm-none-eabi-objdump -h -S  phi.elf  > "phi.list"
+arm-none-eabi-objcopy  -O binary  phi.elf  "phi.bin"
+   text	   data	    bss	    dec	    hex	filename
+   9360	     20	   1788	  11168	   2ba0	phi.elf
+Finished building: default.size.stdout
+ 
+Finished building: phi.bin
+ 
+Finished building: phi.list
+ 
+
+18:17:57 Build Finished. 0 errors, 0 warnings. (took 1s.210ms)
+

@@ -1,0 +1,7 @@
+spi.c:34:6:MX_SPI1_Init	8	static
+spi.c:66:6:MX_SPI2_Init	8	static
+spi.c:98:6:MX_SPI3_Init	8	static
+spi.c:130:6:MX_SPI4_Init	8	static
+spi.c:162:6:MX_SPI5_Init	8	static
+spi.c:194:6:HAL_SPI_MspInit	80	static
+spi.c:348:6:HAL_SPI_MspDeInit	16	static

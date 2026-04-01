@@ -1,0 +1,106 @@
+/*
+ * IMU.cpp
+ *
+ *  Created on: Apr 8, 2024
+ *      Author: sanga
+ */
+
+#include "IMU.h"
+
+IMU::IMU() {
+	// TODO Auto-generated constructor stub
+
+}
+
+IMU::~IMU() {
+	// TODO Auto-generated destructor stub
+}
+
+/**
+ * @brief  Read data from Specific Register address of LIS3MDL
+ * @param  hspi pointer to a SPI_HandleTypeDef structure that contains
+ *               the configuration information for SPI module.
+ * @param  add Register address from which data is to be read
+ */
+uint8_t IMU::ReadReg(SPI_HandleTypeDef *hspi, uint8_t add, uint8_t *val, GPIO_TypeDef *GPIO_PORT, uint8_t GPIO_PIN) {
+//	uint8_t val;
+	add |= 0x80;  // set the MSB to indicate a read operation
+	HAL_GPIO_WritePin(GPIO_PORT, GPIO_PIN, GPIO_PIN_RESET);
+	HAL_SPI_Transmit(hspi, &add, 1, 100);
+	HAL_SPI_Receive(hspi, &val, 1, 100);
+	HAL_GPIO_WritePin(GPIO_PORT, GPIO_PIN, GPIO_PIN_SET);
+	return val;
+}
+
+/**
+ * @brief  Write on Specific Register address of LIS3MDL
+ * @param  hspi pointer to a SPI_HandleTypeDef structure that contains
+ *               the configuration information for SPI module.
+ * @param  add Register address where certain value is to be written
+ */
+void IMU::WriteReg(SPI_HandleTypeDef *hspi, uint8_t add, uint8_t val, GPIO_TypeDef *GPIO_PORT, uint8_t GPIO_PIN) {
+	add &= 0x7F;  // clear the MSB to indicate a write operation
+	HAL_GPIO_WritePin(GPIO_PORT, GPIO_PIN, GPIO_PIN_RESET);
+	HAL_SPI_Transmit(hspi, &add, 1, 100);
+	HAL_SPI_Transmit(hspi, &val, 1, 100);
+	HAL_GPIO_WritePin(GPIO_PORT, GPIO_PIN, GPIO_PIN_SET);
+
+}
+
+/**
+ * @brief  Initialize LIS3MDL to work in 16-bit, 1.25Hz ODR, ±4 Gauss and Continuous conversion Mode
+ * @param  hspi pointer to a SPI_HandleTypeDef structure that contains
+ *               the configuration information for SPI module.
+ * @param  ctrl2 Control Register Value to choose LIS3MDL sensor Scale
+ */
+void IMU::LIS3MDL_Init(SPI_HandleTypeDef *hspi, uint8_t ctrl2) {
+	uint8_t ctrl1 = 0x74; // set the magnetic resolution to 16-bit, 20 Hz ODR, UHP mode in X-Y axis
+	WriteReg(hspi, LIS3MDL_CTRL_REG1, ctrl1, MAG_CS_PORT, MAG_CS_PIN );
+
+	/* Change the full-scale range to ±4 Gauss */
+
+	//value to set the full-scale range
+	WriteReg(hspi, LIS3MDL_CTRL_REG2, ctrl2, MAG_CS_PORT, MAG_CS_PIN);
+
+	/* Change the control register 3 to continuous conversion mode */
+
+	uint8_t ctrl3 = 0x00; // value to set the continuous conversion mode
+	WriteReg(hspi, LIS3MDL_CTRL_REG3, ctrl3, MAG_CS_PORT, MAG_CS_PIN);
+
+	uint8_t ctrl4 = 0x0C; // value to set the UHP mode on Z-axis
+	WriteReg(hspi, LIS3MDL_CTRL_REG4, ctrl4, MAG_CS_PORT, MAG_CS_PIN);
+}
+
+
+uint8_t IMU::MPU_begin(SPI_HandleTypeDef *SPIx) {
+	// Initialize variables
+	uint8_t addr, val;
+//	 Confirm device
+//	osDelay(100);
+	whoAmI();
+//	readRegisters(WHO_AM_I, 1, &check);
+//	if (check == WHO_AM_I_6500_ANS) {
+////	 Startup / reset the sensor
+//		addr = PWR_MGMT_1;
+//		val = 0x00;
+//		writeRegister(addr, val);
+//
+//		// Disable I2C (SPI only)
+//		addr = USER_CTRL;
+//		val = 0x10;
+//		writeRegister(addr, val);
+//
+//		// Configure DLPF value()
+//		val = 0x11;
+//		MPU6500_SetDLPFBandwidth(DLPF_BANDWIDTH_20HZ);
+//
+//		// Set the full scale ranges
+//		MPU_writeAccFullScaleRange(pMPU6500,
+//				pMPU6500->settings.aFullScaleRange);
+//		MPU_writeGyroFullScaleRange(pMPU6500,
+//				pMPU6500->settings.gFullScaleRange);
+//		return 1;
+//	} else {
+//		return 0;
+//	}
+}

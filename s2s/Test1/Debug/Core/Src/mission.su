@@ -1,0 +1,13 @@
+mission.c:18:6:Send_ACK_MAIN	24	static
+mission.c:107:6:Run_LoRa	16	static
+mission.c:231:9:LoRa_HANDSHAKE	24	static
+mission.c:303:6:LoRa_Data_Receive	8	static
+mission.c:346:6:LoRa_Ack	16	static
+mission.c:419:6:Make_HK_Data	48	static
+mission.c:524:6:Transfer_Telemetry_Main	16	static
+mission.c:569:6:Transfer_Data_Main	24	static
+mission.c:624:6:Transfer_LoRa_Data_Main	16	static
+mission.c:664:6:Erase_Sectors_MSN	8	static
+mission.c:683:6:TURN_ON_LoRa_MSN	8	static
+mission.c:688:6:TURN_OFF_LoRa_MSN	8	static
+mission.c:692:6:Update_RTC	8	static

@@ -1,0 +1,33 @@
+15:41:18 **** Incremental Build of configuration Debug for project sub1 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DCORE_CM4 -DUSE_HAL_DRIVER -DSTM32WL55xx -c -I../Core/Inc -I../Drivers/STM32WLxx_HAL_Driver/Inc -I../Drivers/STM32WLxx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32WLxx/Include -I../Drivers/CMSIS/Include -I../SubGHz_Phy/App -I../SubGHz_Phy/Target -I../Utilities/trace/adv_trace -I../Utilities/misc -I../Utilities/sequencer -I../Utilities/timer -I../Utilities/lpm/tiny_lpm -I../Middlewares/Third_Party/SubGHz_Phy -I../Middlewares/Third_Party/SubGHz_Phy/stm32_radio_driver -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/timer_if.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DCORE_CM4 -DUSE_HAL_DRIVER -DSTM32WL55xx -c -I../Core/Inc -I../Drivers/STM32WLxx_HAL_Driver/Inc -I../Drivers/STM32WLxx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32WLxx/Include -I../Drivers/CMSIS/Include -I../SubGHz_Phy/App -I../SubGHz_Phy/Target -I../Utilities/trace/adv_trace -I../Utilities/misc -I../Utilities/sequencer -I../Utilities/timer -I../Utilities/lpm/tiny_lpm -I../Middlewares/Third_Party/SubGHz_Phy -I../Middlewares/Third_Party/SubGHz_Phy/stm32_radio_driver -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/timer_if.d" -MT"Core/Src/timer_if.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/timer_if.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:194:5: warning: implicit declaration of function 'HAL_SUBGHZ_Phy_Transmit' [-Wimplicit-function-declaration]
+  194 |     HAL_SUBGHZ_Phy_Transmit(&hsubghz, "test", 5, 10000);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: In function 'DioIrqHndlr':
+../Core/Src/main.c:417:2: warning: enumeration value 'IRQ_RADIO_ALL' not handled in switch [-Wswitch]
+  417 |  switch (radioIrq) {
+      |  ^~~~~~
+../Core/Src/timer_if.c: In function 'TIMER_IF_Convert_ms2Tick':
+../Core/Src/timer_if.c:338:51: error: 'RTC_N_PREDIV_S' undeclared (first use in this function); did you mean 'RTC_PRER_PREDIV_S'?
+  338 |   ret = ((uint32_t)((((uint64_t) timeMilliSec) << RTC_N_PREDIV_S) / 1000));
+      |                                                   ^~~~~~~~~~~~~~
+      |                                                   RTC_PRER_PREDIV_S
+../Core/Src/timer_if.c:338:51: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/timer_if.c: In function 'TIMER_IF_GetTime':
+../Core/Src/timer_if.c:414:33: error: 'RTC_N_PREDIV_S' undeclared (first use in this function); did you mean 'RTC_PRER_PREDIV_S'?
+  414 |   seconds = (uint32_t)(ticks >> RTC_N_PREDIV_S);
+      |                                 ^~~~~~~~~~~~~~
+      |                                 RTC_PRER_PREDIV_S
+../Core/Src/timer_if.c:416:30: error: 'RTC_PREDIV_S' undeclared (first use in this function); did you mean 'RCC_PLLDIV_3'?
+  416 |   ticks = (uint32_t) ticks & RTC_PREDIV_S;
+      |                              ^~~~~~~~~~~~
+      |                              RCC_PLLDIV_3
+make: *** [Core/Src/subdir.mk:49: Core/Src/timer_if.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+
+15:41:18 Build Failed. 5 errors, 2 warnings. (took 533ms)
+

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
+		<item key="selection" value="MT25QL_STATUS_REG_CMD"/>
+		<item key="wrap" value="true"/>
+		<item key="casesensitive" value="false"/>
+		<item key="wholeword" value="false"/>
+		<item key="incremental" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<list key="findhistory">
+			<item value="MT25QL_STATUS_REG_CMD"/>
+			<item value="GPIOE"/>
+			<item value="erase"/>
+			<item value="sat_imu"/>
+			<item value="error"/>
+			<item value="mpu_b"/>
+			<item value="serialB"/>
+			<item value="__init_storage"/>
+			<item value="hal_d"/>
+			<item value="hal"/>
+			<item value="hak"/>
+			<item value="HAL_Delay"/>
+			<item value="HAL_"/>
+			<item value="hal_de"/>
+			<item value="//HAL_Delay"/>
+		</list>
+		<list key="replacehistory">
+			<item value="GPIOH"/>
+			<item value="osDelay"/>
+			<item value="os"/>
+			<item value="HAL_Delay"/>
+			<item value="//HAL_Delay"/>
+			<item value="osDelay(1000);"/>
+			<item value="Nor-&gt;"/>
+			<item value="LfsConfig-&gt;"/>
+			<item value="LfsConfig."/>
+			<item value="//myDebug"/>
+			<item value="parse_command(COM_RX_DATA, Lfs1, File1);"/>
+			<item value="Lfs, File );"/>
+			<item value=" parse_command(command, Lfs1, File1 );"/>
+			<item value="&quot;"/>
+			<item value="myprintf"/>
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="963"/>
+		<item key="DIALOG_Y_ORIGIN" value="235"/>
+		<item key="DIALOG_WIDTH" value="284"/>
+		<item key="DIALOG_HEIGHT" value="391"/>
+		<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+	</section>
+</section>

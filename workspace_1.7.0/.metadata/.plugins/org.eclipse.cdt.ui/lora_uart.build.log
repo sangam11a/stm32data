@@ -1,0 +1,10 @@
+12:27:56 **** Incremental Build of configuration Debug for project lora_uart ****
+make -j16 all 
+arm-none-eabi-size   lora_uart.elf 
+   text	   data	    bss	    dec	    hex	filename
+  16656	     20	   1908	  18584	   4898	lora_uart.elf
+Finished building: default.size.stdout
+ 
+
+12:27:56 Build Finished. 0 errors, 0 warnings. (took 401ms)
+

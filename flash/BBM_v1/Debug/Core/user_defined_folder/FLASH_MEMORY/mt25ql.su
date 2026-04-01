@@ -1,0 +1,23 @@
+mt25ql.cpp:17:1:mt25ql::mt25ql()	16	static
+mt25ql.cpp:22:1:mt25ql::~mt25ql()	16	static
+mt25ql.cpp:22:1:virtual mt25ql::~mt25ql()	16	static
+mt25ql.cpp:35:6:void mt25ql::Read_ID(SPI_HandleTypeDef*)	24	static
+mt25ql.cpp:67:6:void mt25ql::ADDRESSING_MODE(SPI_HandleTypeDef*, uint8_t)	24	static
+mt25ql.cpp:70:6:void mt25ql::ResetMemory(SPI_HandleTypeDef*)	24	static
+mt25ql.cpp:86:6:void mt25ql::CS_LOW(GPIO_TypeDef*, uint16_t)	24	static
+mt25ql.cpp:90:6:void mt25ql::CS_HIGH(GPIO_TypeDef*, uint16_t)	24	static
+mt25ql.cpp:94:6:void mt25ql::SPI_Operation(SPI_HandleTypeDef*, uint8_t, uint32_t, GPIO_TypeDef*, uint16_t, mt25ql::SPI_OPERATIONS, uint8_t*, uint8_t)	48	dynamic
+mt25ql.cpp:126:6:void mt25ql::Bulk_Read(SPI_HandleTypeDef*, uint32_t, uint8_t*, uint16_t)	56	static
+mt25ql.cpp:147:6:void mt25ql::Page_Write(SPI_HandleTypeDef*, uint32_t, uint8_t*, uint8_t, uint16_t)	64	static
+mt25ql.cpp:177:6:void mt25ql::Bulk_Read_4B(SPI_HandleTypeDef*, uint32_t, uint8_t*, uint16_t)	32	static
+mt25ql.cpp:193:9:uint8_t mt25ql::Read_Byte_4B(SPI_HandleTypeDef*, uint32_t)	56	static
+mt25ql.cpp:199:6:void mt25ql::FM_Enable(SPI_HandleTypeDef*)	16	static
+mt25ql.cpp:209:6:void mt25ql::FM_Disable(SPI_HandleTypeDef*)	16	static
+mt25ql.cpp:219:6:void mt25ql::Write_Enable(SPI_HandleTypeDef*)	24	static
+mt25ql.cpp:230:6:void mt25ql::SectorErase(SPI_HandleTypeDef*, uint32_t)	32	static
+mt25ql.cpp:239:6:void mt25ql::BlockErase(SPI_HandleTypeDef*, uint32_t)	32	static
+mt25ql.cpp:261:9:uint8_t mt25ql::Sector_Erase(SPI_HandleTypeDef*, uint32_t, uint8_t)	32	static
+mt25ql.cpp:303:9:uint8_t mt25ql::Sector_Erase_4B(SPI_HandleTypeDef*, uint32_t, uint8_t)	32	static
+mt25ql.cpp:344:9:uint8_t mt25ql::is_flash_busy(SPI_HandleTypeDef*)	24	static
+mt25ql.cpp:362:6:void mt25ql::wait_until_flash_ready(SPI_HandleTypeDef*)	16	static
+mt25ql.cpp:368:6:void mt25ql::ChipErase(SPI_HandleTypeDef*)	24	static

@@ -1,0 +1,7 @@
+usart.c:34:6:MX_UART7_Init	8	static
+usart.c:62:6:MX_UART8_Init	8	static
+usart.c:91:6:MX_USART1_UART_Init	8	static
+usart.c:120:6:MX_USART3_UART_Init	8	static
+usart.c:149:6:MX_USART6_UART_Init	8	static
+usart.c:177:6:HAL_UART_MspInit	80	static
+usart.c:318:6:HAL_UART_MspDeInit	16	static

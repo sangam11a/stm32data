@@ -1,0 +1,4 @@
+RegionBaseUS.c:48:24:FindAvailable125kHzChannels	4	static
+RegionBaseUS.c:74:17:RegionBaseUSComputeNext125kHzJoinChannel	40	static
+RegionBaseUS.c:135:6:RegionBaseUSVerifyFrequencyGroup	0	static
+RegionBaseUS.c:146:10:RegionBaseUSCalcDownlinkFrequency	0	static

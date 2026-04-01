@@ -1,0 +1,3 @@
+../Core/Src/error_detection.c:11:6:find_crc	11
+../Core/Src/error_detection.c:83:9:cmp_checksum_of_CMD	2
+../Core/Src/error_detection.c:95:9:cmp_checksum_packets	1

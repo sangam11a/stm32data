@@ -1,0 +1,10 @@
+17:08:11 **** Incremental Build of configuration Debug for project lora transmit_CM0PLUS ****
+make -j16 all 
+arm-none-eabi-size   lora\ transmit_CM0PLUS.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4500	     20	   1580	   6100	   17d4	lora transmit_CM0PLUS.elf
+Finished building: default.size.stdout
+ 
+
+17:08:12 Build Finished. 0 errors, 0 warnings. (took 393ms)
+

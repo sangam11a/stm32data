@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete resource &apos;phi_hk_cpy&apos;" deleteContents="true" description="Delete resource &apos;phi_hk_cpy&apos;" element1="/phi_hk_cpy" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1711019704882"/>
+</session>

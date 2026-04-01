@@ -1,0 +1,96 @@
+16:03:21 **** Incremental Build of configuration Debug for project littlefs-redefined ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/barebones/core_list_join.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Device/ST/STM32F4xx/Include -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/barebones/core_list_join.d" -MT"Core/barebones/core_list_join.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/barebones/core_list_join.o"
+arm-none-eabi-gcc "../Core/barebones/core_main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Device/ST/STM32F4xx/Include -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/barebones/core_main.d" -MT"Core/barebones/core_main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/barebones/core_main.o"
+arm-none-eabi-gcc "../Core/barebones/core_matrix.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Device/ST/STM32F4xx/Include -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/barebones/core_matrix.d" -MT"Core/barebones/core_matrix.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/barebones/core_matrix.o"
+arm-none-eabi-gcc "../Core/barebones/core_portme.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Device/ST/STM32F4xx/Include -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/barebones/core_portme.d" -MT"Core/barebones/core_portme.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/barebones/core_portme.o"
+arm-none-eabi-gcc "../Core/barebones/core_state.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Device/ST/STM32F4xx/Include -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/barebones/core_state.d" -MT"Core/barebones/core_state.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/barebones/core_state.o"
+arm-none-eabi-gcc "../Core/barebones/core_util.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Device/ST/STM32F4xx/Include -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/barebones/core_util.d" -MT"Core/barebones/core_util.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/barebones/core_util.o"
+arm-none-eabi-gcc "../Core/barebones/cvt.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Device/ST/STM32F4xx/Include -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/barebones/cvt.d" -MT"Core/barebones/cvt.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/barebones/cvt.o"
+arm-none-eabi-gcc "../Core/barebones/ee_printf.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Core/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Device/ST/STM32F4xx/Include -IC:/Users/sanga/STM32Cube/Repository/STM32Cube_FW_F4_V1.26.2/Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/barebones/ee_printf.d" -MT"Core/barebones/ee_printf.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/barebones/ee_printf.o"
+In file included from ../Core/barebones/coremark.h:38,
+                 from ../Core/barebones/core_list_join.c:19:
+../Core/barebones/core_portme.h:94:9: error: unknown type name 'size_t'
+   94 | typedef size_t         ee_size_t;
+      |         ^~~~~~
+In file included from ../Core/barebones/coremark.h:38,
+                 from ../Core/barebones/core_main.c:23:
+../Core/barebones/core_portme.h:94:9: error: unknown type name 'size_t'
+   94 | typedef size_t         ee_size_t;
+      |         ^~~~~~
+In file included from ../Core/barebones/coremark.h:38,
+                 from ../Core/barebones/core_matrix.c:19:
+../Core/barebones/core_portme.h:94:9: error: unknown type name 'size_t'
+   94 | typedef size_t         ee_size_t;
+      |         ^~~~~~
+../Core/barebones/core_main.c: In function 'main':
+../Core/barebones/core_portme.h:73:5: error: 'FLAGS_STR' undeclared (first use in this function)
+   73 |     FLAGS_STR /* "Please put compiler flags here (e.g. -o3)" */
+      |     ^~~~~~~~~
+../Core/barebones/core_main.c:383:42: note: in expansion of macro 'COMPILER_FLAGS'
+  383 |     ee_printf("Compiler flags   : %s\n", COMPILER_FLAGS);
+      |                                          ^~~~~~~~~~~~~~
+../Core/barebones/core_portme.h:73:5: note: each undeclared identifier is reported only once for each function it appears in
+   73 |     FLAGS_STR /* "Please put compiler flags here (e.g. -o3)" */
+      |     ^~~~~~~~~
+../Core/barebones/core_main.c:383:42: note: in expansion of macro 'COMPILER_FLAGS'
+  383 |     ee_printf("Compiler flags   : %s\n", COMPILER_FLAGS);
+      |                                          ^~~~~~~~~~~~~~
+In file included from ../Core/barebones/coremark.h:38,
+                 from ../Core/barebones/core_state.c:19:
+../Core/barebones/core_portme.h:94:9: error: unknown type name 'size_t'
+   94 | typedef size_t         ee_size_t;
+      |         ^~~~~~
+make: *** [Core/barebones/subdir.mk:40: Core/barebones/core_list_join.o] Error 1
+make: *** Waiting for unfinished jobs....
+In file included from ../Core/barebones/core_portme.c:18:
+../Core/barebones/core_portme.h:94:9: error: unknown type name 'size_t'
+   94 | typedef size_t         ee_size_t;
+      |         ^~~~~~
+../Core/barebones/core_portme.c:37:34: error: 'ITERATIONS' undeclared here (not in a function)
+   37 | volatile ee_s32 seed4_volatile = ITERATIONS;
+      |                                  ^~~~~~~~~~
+../Core/barebones/core_portme.c: In function 'barebones_clock':
+../Core/barebones/core_portme.c:48:2: error: #error "You must implement a method to measure time in barebones_clock()! This function should return current time.\n"
+   48 | #error \
+      |  ^~~~~
+../Core/barebones/core_portme.c: In function 'time_in_secs':
+../Core/barebones/core_portme.c:63:37: error: 'CLOCKS_PER_SEC' undeclared (first use in this function); did you mean 'EE_TICKS_PER_SEC'?
+   63 | #define EE_TICKS_PER_SEC           (CLOCKS_PER_SEC / TIMER_RES_DIVIDER)
+      |                                     ^~~~~~~~~~~~~~
+../Core/barebones/core_portme.c:120:53: note: in expansion of macro 'EE_TICKS_PER_SEC'
+  120 |     secs_ret retval = ((secs_ret)ticks) / (secs_ret)EE_TICKS_PER_SEC;
+      |                                                     ^~~~~~~~~~~~~~~~
+../Core/barebones/core_portme.c:63:37: note: each undeclared identifier is reported only once for each function it appears in
+   63 | #define EE_TICKS_PER_SEC           (CLOCKS_PER_SEC / TIMER_RES_DIVIDER)
+      |                                     ^~~~~~~~~~~~~~
+../Core/barebones/core_portme.c:120:53: note: in expansion of macro 'EE_TICKS_PER_SEC'
+  120 |     secs_ret retval = ((secs_ret)ticks) / (secs_ret)EE_TICKS_PER_SEC;
+      |                                                     ^~~~~~~~~~~~~~~~
+../Core/barebones/core_portme.c: In function 'portable_init':
+../Core/barebones/core_portme.c:133:2: error: #error "Call board initialization routines in portable init (if needed), in particular initialize UART!\n"
+  133 | #error \
+      |  ^~~~~
+../Core/barebones/core_portme.c: In function 'barebones_clock':
+../Core/barebones/core_portme.c:50:1: warning: control reaches end of non-void function [-Wreturn-type]
+   50 | }
+      | ^
+In file included from ../Core/barebones/coremark.h:38,
+                 from ../Core/barebones/core_util.c:19:
+../Core/barebones/core_portme.h:94:9: error: unknown type name 'size_t'
+   94 | typedef size_t         ee_size_t;
+      |         ^~~~~~
+make: *** [Core/barebones/subdir.mk:40: Core/barebones/core_main.o] Error 1
+make: *** [Core/barebones/subdir.mk:40: Core/barebones/core_matrix.o] Error 1
+../Core/barebones/ee_printf.c:17:10: fatal error: coremark.h: No such file or directory
+   17 | #include <coremark.h>
+      |          ^~~~~~~~~~~~
+compilation terminated.
+make: *** [Core/barebones/subdir.mk:40: Core/barebones/core_portme.o] Error 1
+make: *** [Core/barebones/subdir.mk:40: Core/barebones/core_state.o] Error 1
+make: *** [Core/barebones/subdir.mk:40: Core/barebones/ee_printf.o] Error 1
+make: *** [Core/barebones/subdir.mk:40: Core/barebones/core_util.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+
+16:03:22 Build Failed. 20 errors, 1 warnings. (took 424ms)
+

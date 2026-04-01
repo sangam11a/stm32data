@@ -1,0 +1,36 @@
+#include "MPU6050.h"
+
+
+void read_memory(I2C_HandleTypeDef *i2cHandle, int source_memory_address, uint8_t *data_holder){
+	HAL_I2C_Mem_Read(&i2cHandle,MPU6050_ADDR, source_memory_address, 1, data_holder, sizeof(*data_holder),1000);
+}
+
+void write_to_reg(I2C_HandleTypeDef *i2cHandle, int source_memory_address, uint8_t *data_holder){
+	HAL_I2C_Mem_Write(&i2cHandle,MPU6050_ADDR, source_memory_address, 1, data_holder, sizeof(*data_holder), 1000);
+}
+
+HAL_StatusTypeDef MPU_Initialise(I2C_HandleTypeDef *i2cHandle, uint8_t *data_holder) {
+  HAL_StatusTypeDef status = HAL_I2C_Mem_Read(&i2cHandle, MPU6050_ADDR, WHO_AM_I_REG, 1, data_holder, sizeof(*data_holder), 1000);
+  if (status == HAL_OK) {
+    // Check the sensor ID in data_holder (if expected)
+  }
+  return status;
+}
+
+void read_accelerometer(I2C_HandleTypeDef *i2cHandle, MPU6050 *mpu) {
+  // Implement function to read accelerometer data from specific registers (e.g., ACCEL_XOUT_H, ACCEL_XOUT_L)
+  // Combine bytes considering endianness and convert to meaningful acceleration values (g-force)
+  // Update mpu structure members (e.g., mpu->accelX, mpu->accelY, mpu->accelZ) with calculated values
+}
+
+// Similar implementations for read_gyro and read_temperature
+
+void return_mpu_data(I2C_HandleTypeDef *i2cHandle, MPU6050 *mpu) {
+  if (MPU_Initialise(i2cHandle, &mpu->sensor_id) == HAL_OK) {  // Use sensor_id member in MPU6050 struct
+    read_accelerometer(i2cHandle, mpu);
+    read_gyro(i2cHandle, mpu);
+    read_temperature(i2cHandle, mpu);
+  } else {
+    // Handle I2C initialization error (e.g., set error flag in mpu struct)
+  }
+}

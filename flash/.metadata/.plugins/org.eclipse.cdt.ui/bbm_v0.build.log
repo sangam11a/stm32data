@@ -1,0 +1,136 @@
+12:27:45 **** Incremental Build of configuration Debug for project bbm_v0 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/dma.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/dma.d" -MT"Core/Src/dma.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/dma.o"
+arm-none-eabi-gcc "../Core/Src/gpio.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/gpio.d" -MT"Core/Src/gpio.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/gpio.o"
+arm-none-eabi-g++ "../Core/Src/main.cpp" -mcpu=cortex-m4 -std=gnu++14 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -fno-use-cxa-atexit -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/main_edited_aug_30.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main_edited_aug_30.d" -MT"Core/Src/main_edited_aug_30.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main_edited_aug_30.o"
+arm-none-eabi-gcc "../Core/Src/rtc.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/rtc.d" -MT"Core/Src/rtc.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/rtc.o"
+arm-none-eabi-g++ "../Core/Src/s2sClass.cpp" -mcpu=cortex-m4 -std=gnu++14 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -fno-use-cxa-atexit -Wall -fstack-usage -MMD -MP -MF"Core/Src/s2sClass.d" -MT"Core/Src/s2sClass.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/s2sClass.o"
+arm-none-eabi-gcc "../Core/Src/spi.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/spi.d" -MT"Core/Src/spi.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/spi.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/stm32f4xx_hal_msp.d" -MT"Core/Src/stm32f4xx_hal_msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_hal_timebase_tim.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/stm32f4xx_hal_timebase_tim.d" -MT"Core/Src/stm32f4xx_hal_timebase_tim.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_hal_timebase_tim.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/stm32f4xx_it.d" -MT"Core/Src/stm32f4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_it.o"
+arm-none-eabi-gcc "../Core/Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/syscalls.d" -MT"Core/Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/syscalls.o"
+arm-none-eabi-gcc "../Core/Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/sysmem.d" -MT"Core/Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/sysmem.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f4xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/system_stm32f4xx.d" -MT"Core/Src/system_stm32f4xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/system_stm32f4xx.o"
+arm-none-eabi-gcc "../Core/Src/tim.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/tim.d" -MT"Core/Src/tim.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/tim.o"
+arm-none-eabi-gcc "../Core/Src/usart.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F427xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/usart.d" -MT"Core/Src/usart.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/usart.o"
+../Core/Src/main_edited_aug_30.c: In function 'myprintf':
+../Core/Src/main_edited_aug_30.c:81:2: warning: implicit declaration of function 'vsnprintf' [-Wimplicit-function-declaration]
+   81 |  vsnprintf(temp, sizeof(temp), fmt, args);
+      |  ^~~~~~~~~
+../Core/Src/main_edited_aug_30.c: In function 'send_beacon_data':
+../Core/Src/main_edited_aug_30.c:96:41: warning: passing argument 2 of 'HAL_UART_Transmit' makes pointer from integer without a cast [-Wint-conversion]
+   96 |       HAL_UART_Transmit(&huart1, beacon2[i],1,100);
+      |                                  ~~~~~~~^~~
+      |                                         |
+      |                                         uint8_t {aka unsigned char}
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:406,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main_edited_aug_30.c:21:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:723:73: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t' {aka 'unsigned char'}
+  723 | HAL_StatusTypeDef HAL_UART_Transmit(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                                ~~~~~~~~~^~~~~
+../Core/Src/main_edited_aug_30.c:101:5: warning: implicit declaration of function 'sprintf' [-Wimplicit-function-declaration]
+  101 |     sprintf(buffer, "\ncollected ret is %d",RET);
+      |     ^~~~~~~
+../Core/Src/main_edited_aug_30.c:101:5: warning: incompatible implicit declaration of built-in function 'sprintf'
+../Core/Src/main_edited_aug_30.c:30:1: note: include '<stdio.h>' or provide a declaration of 'sprintf'
+   29 | #include <stdarg.h>
+  +++ |+#include <stdio.h>
+   30 | #define HEADER 0x53
+../Core/Src/main_edited_aug_30.c:101:13: warning: pointer targets in passing argument 1 of 'sprintf' differ in signedness [-Wpointer-sign]
+  101 |     sprintf(buffer, "\ncollected ret is %d",RET);
+      |             ^~~~~~
+      |             |
+      |             uint8_t * {aka unsigned char *}
+../Core/Src/main_edited_aug_30.c:101:13: note: expected 'char *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+../Core/Src/main_edited_aug_30.c:102:14: warning: pointer targets in passing argument 1 of 'myprintf' differ in signedness [-Wpointer-sign]
+  102 |     myprintf(buffer);
+      |              ^~~~~~
+      |              |
+      |              uint8_t * {aka unsigned char *}
+../Core/Src/main_edited_aug_30.c:77:27: note: expected 'const char *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+   77 | void myprintf(const char *fmt, ...) {
+      |               ~~~~~~~~~~~~^~~
+../Core/Src/main_edited_aug_30.c: In function 'enable_com':
+../Core/Src/main_edited_aug_30.c:125:5: warning: implicit declaration of function 'disable_com'; did you mean 'enable_com'? [-Wimplicit-function-declaration]
+  125 |     disable_com();
+      |     ^~~~~~~~~~~
+      |     enable_com
+../Core/Src/main_edited_aug_30.c:114:23: warning: unused variable 'ret' [-Wunused-variable]
+  114 |     HAL_StatusTypeDef ret;
+      |                       ^~~
+../Core/Src/main_edited_aug_30.c: At top level:
+../Core/Src/main_edited_aug_30.c:128:6: warning: conflicting types for 'disable_com'
+  128 | void disable_com(){
+      |      ^~~~~~~~~~~
+../Core/Src/main_edited_aug_30.c:125:5: note: previous implicit declaration of 'disable_com' was here
+  125 |     disable_com();
+      |     ^~~~~~~~~~~
+../Core/Src/main_edited_aug_30.c: In function 'main':
+../Core/Src/main_edited_aug_30.c:180:29: warning: pointer targets in passing argument 2 of 'HAL_UART_Transmit' differ in signedness [-Wpointer-sign]
+  180 |   HAL_UART_Transmit(&huart1,"***********************OBC starting********************\n Handshake started",sizeof("***********************OBC starting********************\n Handshake started"),1000);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                             |
+      |                             char *
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:406,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main_edited_aug_30.c:21:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:723:73: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'char *'
+  723 | HAL_StatusTypeDef HAL_UART_Transmit(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                                ~~~~~~~~~^~~~~
+../Core/Src/main_edited_aug_30.c:257:27: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+  257 |           if(Handshake[0] == Handshake_ret[0] & Handshake[1] == Handshake_ret[1] &Handshake[2] == Handshake_ret[2] & Handshake[3] == Handshake_ret[3]& Handshake[4] == Handshake_ret[4] & Handshake[5] == Handshake_ret[5] &Handshake[6] == Handshake_ret[6] )
+      |              ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+../Core/Src/main_edited_aug_30.c:257:96: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+  257 |           if(Handshake[0] == Handshake_ret[0] & Handshake[1] == Handshake_ret[1] &Handshake[2] == Handshake_ret[2] & Handshake[3] == Handshake_ret[3]& Handshake[4] == Handshake_ret[4] & Handshake[5] == Handshake_ret[5] &Handshake[6] == Handshake_ret[6] )
+      |                                                                                   ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+../Core/Src/main_edited_aug_30.c:257:131: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+  257 |           if(Handshake[0] == Handshake_ret[0] & Handshake[1] == Handshake_ret[1] &Handshake[2] == Handshake_ret[2] & Handshake[3] == Handshake_ret[3]& Handshake[4] == Handshake_ret[4] & Handshake[5] == Handshake_ret[5] &Handshake[6] == Handshake_ret[6] )
+      |                                                                                                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+../Core/Src/main.cpp: In function 'int main()':
+../Core/Src/main.cpp:101:3: error: 'MX_SPI3_Init' was not declared in this scope; did you mean 'MX_SPI2_Init'?
+  101 |   MX_SPI3_Init();
+      |   ^~~~~~~~~~~~
+      |   MX_SPI2_Init
+../Core/Src/main.cpp:102:3: error: 'MX_SPI4_Init' was not declared in this scope; did you mean 'MX_SPI2_Init'?
+  102 |   MX_SPI4_Init();
+      |   ^~~~~~~~~~~~
+      |   MX_SPI2_Init
+../Core/Src/main_edited_aug_30.c:257:165: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+  257 |           if(Handshake[0] == Handshake_ret[0] & Handshake[1] == Handshake_ret[1] &Handshake[2] == Handshake_ret[2] & Handshake[3] == Handshake_ret[3]& Handshake[4] == Handshake_ret[4] & Handshake[5] == Handshake_ret[5] &Handshake[6] == Handshake_ret[6] )
+      |                                                                                                                                                        ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+../Core/Src/main_edited_aug_30.c:257:200: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+  257 |           if(Handshake[0] == Handshake_ret[0] & Handshake[1] == Handshake_ret[1] &Handshake[2] == Handshake_ret[2] & Handshake[3] == Handshake_ret[3]& Handshake[4] == Handshake_ret[4] & Handshake[5] == Handshake_ret[5] &Handshake[6] == Handshake_ret[6] )
+      |                                                                                                                                                                                           ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+../Core/Src/main.cpp:105:3: error: 'MX_SPI5_Init' was not declared in this scope; did you mean 'MX_SPI2_Init'?
+  105 |   MX_SPI5_Init();
+      |   ^~~~~~~~~~~~
+      |   MX_SPI2_Init
+../Core/Src/main_edited_aug_30.c:257:234: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+  257 |           if(Handshake[0] == Handshake_ret[0] & Handshake[1] == Handshake_ret[1] &Handshake[2] == Handshake_ret[2] & Handshake[3] == Handshake_ret[3]& Handshake[4] == Handshake_ret[4] & Handshake[5] == Handshake_ret[5] &Handshake[6] == Handshake_ret[6] )
+      |                                                                                                                                                                                                                             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+../Core/Src/main.cpp:106:3: error: 'MX_UART4_Init' was not declared in this scope; did you mean 'MX_UART7_Init'?
+  106 |   MX_UART4_Init();
+      |   ^~~~~~~~~~~~~
+      |   MX_UART7_Init
+../Core/Src/main.cpp:108:3: error: 'MX_UART8_Init' was not declared in this scope; did you mean 'MX_UART7_Init'?
+  108 |   MX_UART8_Init();
+      |   ^~~~~~~~~~~~~
+      |   MX_UART7_Init
+../Core/Src/main.cpp:110:3: error: 'MX_USART6_UART_Init' was not declared in this scope; did you mean 'MX_USART3_UART_Init'?
+  110 |   MX_USART6_UART_Init();
+      |   ^~~~~~~~~~~~~~~~~~~
+      |   MX_USART3_UART_Init
+../Core/Src/main.cpp:134:42: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  134 |     HAL_UART_Transmit(&huart7, (uint8_t*)count, 9, 1000);
+      |                                          ^~~~~
+make: *** [Core/Src/subdir.mk:67: Core/Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+
+12:27:46 Build Failed. 8 errors, 17 warnings. (took 1s.559ms)
+

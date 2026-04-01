@@ -1,0 +1,58 @@
+22:53:50 **** Build of configuration Debug for project uart1 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:107:29: warning: passing argument 1 of 'HAL_UART_Transmit_DMA' from incompatible pointer type [-Wincompatible-pointer-types]
+  107 |       HAL_UART_Transmit_DMA(&hdma_usart1_tx, "this is dma transmission testing", 10);
+      |                             ^~~~~~~~~~~~~~~
+      |                             |
+      |                             DMA_HandleTypeDef * {aka struct __DMA_HandleTypeDef *}
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:337,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:729:61: note: expected 'UART_HandleTypeDef *' {aka 'struct __UART_HandleTypeDef *'} but argument is of type 'DMA_HandleTypeDef *' {aka 'struct __DMA_HandleTypeDef *'}
+  729 | HAL_StatusTypeDef HAL_UART_Transmit_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                                         ~~~~~~~~~~~~~~~~~~~~^~~~~
+../Core/Src/main.c:107:46: warning: pointer targets in passing argument 2 of 'HAL_UART_Transmit_DMA' differ in signedness [-Wpointer-sign]
+  107 |       HAL_UART_Transmit_DMA(&hdma_usart1_tx, "this is dma transmission testing", 10);
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              |
+      |                                              char *
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:337,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:729:77: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'char *'
+  729 | HAL_StatusTypeDef HAL_UART_Transmit_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                                                                    ~~~~~~~~~^~~~~
+../Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+../Core/Src/main.c:224:24: warning: passing argument 1 of 'HAL_UART_Transmit_IT' from incompatible pointer type [-Wincompatible-pointer-types]
+  224 |   HAL_UART_Transmit_IT(&huart2, rec2, sizeof(rec2));
+      |                        ^~~~~~~
+      |                        |
+      |                        UART_HandleTypeDef ** {aka struct __UART_HandleTypeDef **}
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:337,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:727:60: note: expected 'UART_HandleTypeDef *' {aka 'struct __UART_HandleTypeDef *'} but argument is of type 'UART_HandleTypeDef **' {aka 'struct __UART_HandleTypeDef **'}
+  727 | HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                                        ~~~~~~~~~~~~~~~~~~~~^~~~~
+arm-none-eabi-gcc -o "uart1.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\sanga\STM32CubeIDE\workspace_1.7.0\uart1\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="uart1.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: uart1.elf
+ 
+arm-none-eabi-size   uart1.elf 
+arm-none-eabi-objdump -h -S  uart1.elf  > "uart1.list"
+arm-none-eabi-objcopy  -O binary  uart1.elf  "uart1.bin"
+   text	   data	    bss	    dec	    hex	filename
+   9288	     20	   1980	  11288	   2c18	uart1.elf
+Finished building: default.size.stdout
+ 
+Finished building: uart1.bin
+ 
+Finished building: uart1.list
+ 
+
+22:53:52 Build Finished. 0 errors, 3 warnings. (took 1s.710ms)
+

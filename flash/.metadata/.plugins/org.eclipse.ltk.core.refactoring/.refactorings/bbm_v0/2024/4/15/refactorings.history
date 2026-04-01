@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;bbm_v0/Core/Src/main.c&apos; to &apos;main.cpp&apos;" description="Rename resource &apos;main.c&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Src/main.c" name="main.cpp" stamp="1712554382406" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;bbm_v0/Core/Inc/s2sClass.h&apos; to &apos;s2sClass.hpp&apos;" description="Rename resource &apos;s2sClass.h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Inc/s2sClass.h" name="s2sClass.hpp" stamp="1712555020549" updateReferences="true"/>
+</session>

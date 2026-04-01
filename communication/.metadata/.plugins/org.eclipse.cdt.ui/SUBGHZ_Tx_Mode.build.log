@@ -1,0 +1,10 @@
+16:04:45 **** Incremental Build of configuration Debug for project SUBGHZ_Tx_Mode ****
+make -j16 all 
+arm-none-eabi-size   SUBGHZ_Tx_Mode.elf 
+   text	   data	    bss	    dec	    hex	filename
+   9464	     32	   1592	  11088	   2b50	SUBGHZ_Tx_Mode.elf
+Finished building: default.size.stdout
+ 
+
+16:04:45 Build Finished. 0 errors, 0 warnings. (took 221ms)
+

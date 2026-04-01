@@ -1,0 +1,6 @@
+USER_FUNCTIONS.c:17:5:buffersize	24	static
+USER_FUNCTIONS.c:34:6:myprintf	24	static
+USER_FUNCTIONS.c:74:6:myprintf_	24	static
+USER_FUNCTIONS.c:125:6:INIT_VAR	4	static
+USER_FUNCTIONS.c:137:6:Setup	8	static
+USER_FUNCTIONS.c:172:19:MainToSubSys	24	static

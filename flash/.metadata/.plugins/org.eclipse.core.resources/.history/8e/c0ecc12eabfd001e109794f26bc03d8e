@@ -1,0 +1,232 @@
+/*
+ * s2sClass.cpp
+ *
+ *  Created on: Apr 8, 2024
+ *      Author: sanga
+ */
+
+#include <s2sClass.hpp>
+#include <main.h>
+s2sClass::s2sClass() {
+	// TODO Auto-generated constructor stub
+	counter = 0;
+	count = 0;
+	sTime = {0};
+	sDate = {0};
+	sAlarm = {0};
+	turn_off_missions(CAM_MSN );
+	turn_off_missions(ADCS_MSN);
+	turn_off_missions(EPDM_MSN);
+}
+
+s2sClass::~s2sClass() {
+	// TODO Auto-generated destructor stub
+}
+
+void s2sClass::turn_off_missions(MSN_SELECTION choice){
+	switch(choice){
+	//	case DPM_MSN: :
+	//					break;
+		case CAM_MSN : alter_mission_status(GPIO_PORT, GPIO_PIN,GPIO_PIN_RESET);
+						MSN1_FLAG = 0;
+					break;
+		case  ADCS_MSN: alter_mission_status(GPIO_PORT, GPIO_PIN, GPIO_PIN_RESET);
+						MSN2_FLAG = 0;
+					break;
+		case EPDM_MSN: alter_mission_status(GPIO_PORT, GPIO_PIN, GPIO_PIN_RESET);
+						MSN_FLAG = 0;
+					break;
+		}
+}
+
+
+void s2sClass::turn_on_missions(MSN_SELECTION choice){
+	switch(choice){
+//	case DPM_MSN: :
+//					break;
+	case CAM_MSN : alter_mission_status(GPIO_PORT, GPIO_PIN,GPIO_PIN_SET);
+					MSN1_FLAG = 1;
+				break;
+	case  ADCS_MSN: alter_mission_status(GPIO_PORT, GPIO_PIN, GPIO_PIN_SET);
+					MSN2_FLAG = 1;
+				break;
+	case EPDM_MSN: alter_mission_status(GPIO_PORT, GPIO_PIN, GPIO_PIN_SET);
+					MSN_FLAG = 1;
+				break;
+	}
+}
+
+void s2sClass::alter_mission_status(GPIO_TypeDef *GPIO_PORT, uint16_t GPIO_PIN,GPIO_PinState GPIO_PIN_status){
+	HAL_GPIO_WritePin(GPIO_PORT, GPIO_PIN, GPIO_PIN_status);
+}
+void s2sClass::set_time(void){
+
+
+	sTime.Hours = 00;
+	  sTime.Minutes = 00;
+	  sTime.Seconds = 00;
+	  sTime.DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
+	  sTime.StoreOperation = RTC_STOREOPERATION_RESET;
+	  if (HAL_RTC_SetTime(&hrtc, &sTime, RTC_FORMAT_BIN) != HAL_OK)
+	  {
+	    Error_Handler();
+	  }
+	  sDate.WeekDay = RTC_WEEKDAY_MONDAY;
+	  sDate.Month = RTC_MONTH_APRIL;
+	  sDate.Date = 30;
+	  sDate.Year = 24;
+
+	  if (HAL_RTC_SetDate(&hrtc, &sDate, RTC_FORMAT_BIN) != HAL_OK)
+	  {
+	    Error_Handler();
+	  }
+//	  HAL_RTCEx_BKUPWrite(&hrtc, RTC_BKP_DR1, 0x32F2);
+}
+
+void s2sClass::set_alarm(void){
+
+
+	 sAlarm.AlarmTime.Hours = 0;
+	  sAlarm.AlarmTime.Minutes = 0;
+	  sAlarm.AlarmTime.Seconds = 0;
+	  sAlarm.AlarmTime.SubSeconds = 0;
+	  sAlarm.AlarmTime.DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
+	  sAlarm.AlarmTime.StoreOperation = RTC_STOREOPERATION_RESET;
+	  sAlarm.AlarmMask = RTC_ALARMMASK_NONE;
+	  sAlarm.AlarmSubSecondMask = RTC_ALARMSUBSECONDMASK_ALL;
+	  sAlarm.AlarmDateWeekDaySel = RTC_ALARMDATEWEEKDAYSEL_DATE;
+	  sAlarm.AlarmDateWeekDay = 1;
+	  sAlarm.Alarm = RTC_ALARM_A;
+	  if (HAL_RTC_SetAlarm(&hrtc, &sAlarm, RTC_FORMAT_BIN) != HAL_OK)
+	  {
+	    Error_Handler();
+	  }
+}
+void s2sClass::get_time(void){
+	HAL_RTC_GetDate(&hrtc, &gDate, RTC_FORMAT_BIN);
+	HAL_RTC_GetTime(&hrtc, &gTime, RTC_FORMAT_BIN);
+}
+
+
+
+void s2sClass::print_result(){
+//	uint8_t read_buffer[4];
+//	this->READ_FRM_INTERNAL_FLASH(BLOCK_ADDRESS_INTERNAL_FLASH_HK_DATA, read_buffer, 4);
+	HAL_UART_Transmit(&huart7,(uint8_t*) "\nresult", 7, 100);
+	char data[6];
+	for(int i = 0 ; i<sizeof(this->UID); i++){
+		sprintf(data,"%5u\0",this->UID[i]);
+		HAL_UART_Transmit(&huart7,(uint8_t*)data, sizeof(data),100);
+//	HAL_UART_Transmit(&huart7,(uint8_t*)this->UID[i], sizeof(uint8_t),100);
+	}
+
+}
+
+void s2sClass::SaveHouseKeeping(){
+	HouseKeeping();
+	uint32_t address = 0x000000A0;
+	for(int i = 0 ; i<sizeof(IMU_Data); i++){
+		Byte_Write(&MAIN_FM_SPI, address, IMU_Data[i], 4);
+		address++;
+	}
+
+}
+void s2sClass::ReadHouseKeeping_Flash(){
+	uint32_t address = 0x000000A0;
+	uint8_t length = 17;
+	for( int i = 0; i< length; i++){
+
+	}
+}
+/*
+ * @brief Checks the integrity of the command
+ *
+ * @param	uint8_t * pointer to the buffer containing the data buffer with received GS data packet
+ * @retval	HAL_StatusTypedef  status if checksum process
+ * 							HAL_OK: if checksum is correct
+ * 							HAL_ERROR: if checksum is incorrect
+ *
+ */
+HAL_StatusTypeDef s2sClass::Verify_Checksum(uint8_t *GS_PKT) {
+	const uint8_t  COM_RX_DATA_BUFFER_LEN= 3;
+	uint16_t TEMP_CHECKSUM = 0;
+	uint8_t *data = GS_PKT;
+	uint16_t GS_CHECKSUM = data[COM_RX_DATA_BUFFER_LEN - 1] << 8
+			| data[COM_RX_DATA_BUFFER_LEN - 2];
+	TEMP_CHECKSUM = MAKE_CRC(data, COM_RX_DATA_BUFFER_LEN - 2);
+
+	if (GS_CHECKSUM == TEMP_CHECKSUM) {
+		return HAL_OK;
+	} else {
+		return HAL_ERROR;
+	}
+}
+/*
+ * @brief	function which creates the CRC checksum for data being transmitted from GS
+ *
+ * @param	data			pointer to address storing data to be transmitted
+ * 			data_number		length of data for which CRC is to be generated
+ *
+ * @retval	int16_t			calculated CRC value
+ */
+
+//TODO: figure out how this works!!!
+int16_t s2sClass::MAKE_CRC(uint8_t *data, uint8_t data_number) {
+	uint32_t crcReg = 0xFFFF;
+	uint32_t calc = 0x8408;		// CRC calculator value
+	uint8_t w;
+	uint32_t i;
+	uint32_t k;
+	uint8_t cal_data[DATA_BUFFER_LEN];
+
+	for (k = 0; k < data_number; k++) {
+		cal_data[k] = data[k];
+		for (i = 0; i < 8; i++) {
+			w = (crcReg ^ cal_data[k]) & 0x0001;
+			crcReg = crcReg >> 1;
+
+			if (w == 1) {
+				crcReg = crcReg ^ calc;
+			}
+
+			cal_data[k] = cal_data[k] >> 1;
+		}
+	}
+
+	crcReg = crcReg ^ 0xFFFF;
+	return crcReg;
+}
+
+HAL_StatusTypeDef s2sClass::Parse_GS_Command(uint8_t *GS_CMD, uint8_t *EXE_CMD) {
+//	HAL_StatusTypeDef status;
+////	uint8_t len;
+//	status = Verify_Checksum(GS_CMD);
+//
+//	return status;
+	  HAL_StatusTypeDef status;
+	    uint8_t rx_buffer[3];
+	    uint8_t received_length = 0;
+
+	    // Receive data from UART
+	    status = HAL_UART_Receive(&huart7, rx_buffer, 3, 1000);
+
+	    if(status == HAL_OK) {
+	        received_length = UART_RX_BUFFER_SIZE; // Assuming the reception is successful
+
+	        // Verify checksum
+	        status = Verify_Checksum(rx_buffer, received_length);
+
+	        if(status == HAL_OK) {
+	            // Checksum is correct, parse the command
+	            // Implement command parsing logic here
+	        } else {
+	            // Checksum is incorrect
+	            // Handle the error or take appropriate action
+	        }
+	    } else {
+	        // UART reception error occurred
+	        // Handle the error or take appropriate action
+	    }
+
+	    return status;
+}

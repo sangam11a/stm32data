@@ -1,0 +1,29 @@
+#include "MPU6050.h"
+
+void MPU_Initialise(I2C_HandleTypeDef *i2cHandle){
+
+}
+
+void read_memory(int source_memory_address, uint8_t *data_holder){
+
+}
+
+void write_to_reg(int source_memory_address, uint8_t *data_holder){
+
+}
+
+void read_accelerometer(){
+
+}
+
+void read_gyro(){
+
+}
+
+void read_temperature(void){
+
+}
+
+void return_data(MPU6050 *data){
+
+}

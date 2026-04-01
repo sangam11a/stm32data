@@ -1,0 +1,17 @@
+/*
+ * mt25ql.h
+ *
+ *  Created on: Apr 9, 2024
+ *      Author: sanga
+ */
+
+#ifndef USER_DEFINED_FOLDER_FLASH_MEMORY_MT25QL_H_
+#define USER_DEFINED_FOLDER_FLASH_MEMORY_MT25QL_H_
+
+class mt25ql {
+public:
+	mt25ql();
+	virtual ~mt25ql();
+};
+
+#endif /* USER_DEFINED_FOLDER_FLASH_MEMORY_MT25QL_H_ */

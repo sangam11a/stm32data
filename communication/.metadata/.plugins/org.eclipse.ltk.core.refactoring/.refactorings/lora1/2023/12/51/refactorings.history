@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;lora1/Drivers/BSP/STM32WLxx_Nucleo/stm32wlxx_nucleo_conf_template.h&apos; to &apos;stm32wlxx_nucleo_conf.h&apos;" description="Rename resource &apos;stm32wlxx_nucleo_conf_template.h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Drivers/BSP/STM32WLxx_Nucleo/stm32wlxx_nucleo_conf_template.h" name="stm32wlxx_nucleo_conf.h" stamp="1702989171396" updateReferences="true"/>
+</session>

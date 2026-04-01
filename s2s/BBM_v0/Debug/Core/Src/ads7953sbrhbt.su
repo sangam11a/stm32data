@@ -1,0 +1,13 @@
+ads7953sbrhbt.c:28:6:ADC_Enable	8	static
+ads7953sbrhbt.c:40:6:ADC_Disable	8	static
+ads7953sbrhbt.c:52:6:ADC_MODE_SELECTION	32	static
+ads7953sbrhbt.c:84:6:MANUAL_Select	24	static
+ads7953sbrhbt.c:107:6:AUTO_2_Select_ADC	32	static
+ads7953sbrhbt.c:183:6:ADC_AUTO_2_Program	16	static
+ads7953sbrhbt.c:259:6:ADC_CombineData	24	static
+ads7953sbrhbt.c:281:6:ADC_Conv_Data	80	static
+ads7953sbrhbt.c:345:6:ADC1_Conv_Data	48	static
+ads7953sbrhbt.c:389:6:save_data_to_respective_structure	4	static
+ads7953sbrhbt.c:443:6:ADC_Operate	24	static
+ads7953sbrhbt.c:466:6:ADC_Temp_Conv	40	static
+ads7953sbrhbt.c:486:6:ADC1_DMA_CONVERT	16	static

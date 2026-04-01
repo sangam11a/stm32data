@@ -1,0 +1,394 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file           : main.c
+  * @brief          : Main program body
+  ******************************************************************************
+  * @attention
+  *
+  * <h2><center>&copy; Copyright (c) 2024 STMicroelectronics.
+  * All rights reserved.</center></h2>
+  *
+  * This software component is licensed by ST under BSD 3-Clause license,
+  * the "License"; You may not use this file except in compliance with the
+  * License. You may obtain a copy of the License at:
+  *                        opensource.org/licenses/BSD-3-Clause
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+/* Includes ------------------------------------------------------------------*/
+#include "main.h"
+#include "dma.h"
+#include "rtc.h"
+#include "tim.h"
+#include "usart.h"
+#include "gpio.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include <stdarg.h>
+#define HEADER 0x53
+#define FOOTER 0x7e
+#define GPIO_4V_EN GPIOH
+#define PIN_4V_EN GPIO_PIN_12
+
+#define GPIO_4V_DCDC GPIOI
+#define PIN_4V_DCDC GPIO_PIN_4
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+
+/* USER CODE BEGIN PV */
+ uint8_t loop=0;
+ int i=0;
+ HAL_StatusTypeDef RET;
+ uint8_t Handshake[7]={HEADER,0x01,0x02,0x03,0x04,FOOTER};
+ uint8_t Handshake_ret[7]={HEADER,0x01,0x02,0x03,0x04,FOOTER};
+ uint8_t ACK[85];//={0x53, 0xac,0x04,0xe1,0xe2,0xe3,0xe4,0xe5,0xe6};
+ uint8_t command[29], epdm_data[85], beacon1[85], beacon2[85];
+// uint8_t epdm_data[85],beacon1[85], beacon2[85];
+uint8_t rxBuff[6], status = 1;
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+void SystemClock_Config(void);
+/* USER CODE BEGIN PFP */
+int buffersize(char *buff) {
+	int i = 0;
+	while (*buff++ != '\0')
+		i++;
+	return i;
+}
+
+void myprintf(const char *fmt, ...) {
+	static char temp[100];
+	va_list args;
+	va_start(args, fmt);
+	vsnprintf(temp, sizeof(temp), fmt, args);
+	va_end(args);
+	int len = buffersize(temp);
+
+	HAL_UART_Transmit(&huart7, (uint8_t*) temp, len,1000);
+}
+
+void send_beacon_data() {
+    // Alternate between beacon1 and beacon2 data
+    if (status) {
+        RET = HAL_UART_Transmit_DMA(&huart1, beacon1, sizeof(beacon1));
+        myprintf("beacon 1 sent\n");
+    } else {
+//        RET = HAL_UART_Transmit_DMA(&huart1, beacon2, sizeof(beacon2));
+    	for(int i=0;i<85;i++){
+    		HAL_UART_Transmit(&huart1, beacon2[i],1,100);
+    	}
+        myprintf("beacon 2 sent\n");
+    }
+    uint8_t buffer[100];
+    sprintf(buffer, "\ncollected ret is %d",RET);
+    myprintf(buffer);
+    // Check for transmission errors
+    if (RET != HAL_OK) {
+        // Handle transmission error
+        Error_Handler(); // Or implement custom error handling
+    }
+
+    // Toggle status to alternate between beacon1 and beacon2
+    status = !status;
+}
+
+void enable_com() {
+    HAL_StatusTypeDef ret;
+
+    // Ensure GPIO configuration is correct for UART and other peripherals
+//    HAL_GPIO_WritePin(GPIO_4V_EN, PIN_4V_EN, GPIO_PIN_SET);
+//    HAL_GPIO_WritePin(GPIO_4V_DCDC, PIN_4V_DCDC, GPIO_PIN_SET);
+
+    HAL_GPIO_WritePin(GPIOI, GPIO_PIN_4, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+
+  send_beacon_data();
+  HAL_Delay(4000);
+    disable_com();
+}
+
+void disable_com(){
+	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+//	  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_4, GPIO_PIN_RESET);
+
+//	HAL_GPIO_WritePin(GPIO_4V_EN, PIN_4V_EN, GPIO_PIN_RESET);
+//	  HAL_GPIO_WritePin(GPIO_4V_DCDC, PIN_4V_DCDC, GPIO_PIN_RESET);
+}
+/* USER CODE END PFP */
+
+/* Private user code ---------------------------------------------------------*/
+/* USER CODE BEGIN 0 */
+
+/* USER CODE END 0 */
+
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
+int main(void)
+{
+  /* USER CODE BEGIN 1 */
+
+  /* USER CODE END 1 */
+
+  /* MCU Configuration--------------------------------------------------------*/
+
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  HAL_Init();
+
+  /* USER CODE BEGIN Init */
+
+  /* USER CODE END Init */
+
+  /* Configure the system clock */
+  SystemClock_Config();
+
+  /* USER CODE BEGIN SysInit */
+
+  /* USER CODE END SysInit */
+
+  /* Initialize all configured peripherals */
+  MX_GPIO_Init();
+  MX_TIM6_Init();
+  MX_TIM7_Init();
+  MX_UART7_Init();
+  MX_USART1_UART_Init();
+  MX_TIM11_Init();
+  MX_RTC_Init();
+  MX_USART3_UART_Init();
+  MX_DMA_Init();
+  /* USER CODE BEGIN 2 */
+
+  myprintf("***********************OBC starting********************\n Handshake started\n");
+//  HAL_UART_Transmit(&huart1,"***********************OBC starting********************\n Handshake started",sizeof("***********************OBC starting********************\n Handshake started"),1000);
+
+  epdm_data[0]=0x53;
+    beacon1[0]=0x53;
+    beacon2[0]=0x53;
+
+    epdm_data[1]=0x0e;
+      beacon1[1]=0xb1;
+      beacon2[1]=0xb2;
+
+      epdm_data[2]=0x51;
+        beacon1[2]=0x51;
+        beacon2[2]=0x51;
+
+    epdm_data[83]=0x7e;
+      beacon1[83]=0x7e;
+      beacon2[83]=0x7e;
+  for(loop=4;loop<83;loop++){
+  	epdm_data[loop] = loop*1-2;
+  	beacon1[loop] = loop+1;
+  	beacon2[loop] = loop+2;
+  }
+
+  epdm_data[83]=0x7e;
+  beacon1[83]=0x7e;
+  beacon2[83]=0x7e;
+  epdm_data[84]='\0';
+  beacon1[84]='\0';
+  beacon2[84]='\0';
+
+
+//  HAL_GPIO_WritePin(GPIOH, GPIO_PIN_11, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_4, GPIO_PIN_RESET);
+
+
+  disable_com();
+
+  myprintf("Hanshake data is :\n");
+
+ HAL_GPIO_WritePin(GPIOH, GPIO_PIN_11, GPIO_PIN_SET);
+ myprintf("GPIO 11 pi set done\n");
+ HAL_Delay(15000);
+ myprintf("sleep completed\n");
+ loop=1;
+ 	 	   if(HAL_UART_Transmit(&huart1, Handshake, sizeof(Handshake), 1000) == HAL_OK){
+ 	 		   myprintf("Handshake data sent");
+ 	 	   }
+
+ 	 	  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_4, GPIO_PIN_SET);
+ 	 	 myprintf("GPIO 4 pi set done\n");
+ 	 	 HAL_Delay(4000);
+ 	 	 myprintf("400 sec passed\n");
+// while(loop){
+//	 	   if(HAL_UART_Transmit(&huart1, Handshake, sizeof(Handshake), 1000) == HAL_OK){
+//	 		   myprintf("Handshake data sent");
+//	 	   }
+//	 //	   for(int i =0 ;i<7;i++){
+//	 //		   HAL_UART_Transmit(&huart1, Handshake[i], sizeof(Handshake[i]), 100);
+//	 //	   }
+//	    		  if(HAL_UART_Receive(&huart1, Handshake_ret, sizeof(Handshake), 1000) == HAL_OK){
+//	    			  myprintf("Received handshake commad: ");
+//	    			  HAL_UART_Transmit(&huart7,Handshake_ret,sizeof(Handshake_ret),1000);
+//	    			  if(Handshake[0] == Handshake_ret[0] & Handshake[1] == Handshake_ret[1] &Handshake[2] == Handshake_ret[2] & Handshake[3] == Handshake_ret[3]& Handshake[4] == Handshake_ret[4] & Handshake[5] == Handshake_ret[5] &Handshake[6] == Handshake_ret[6] )
+//
+//	    		   		  myprintf("\nhandshake complete");
+//	    			loop=0;
+//	 //   			  send_beacon_data();
+//	 //   			  enable_com();
+//	    				  break;
+//	    		     }
+//	 //   		  break;
+//	    		  HAL_Delay(1000);
+//	    	  }
+  /* USER CODE END 2 */
+
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+  {
+
+//	  enable_com();
+	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+	  if(HAL_UART_Transmit(&huart1, beacon1, sizeof(beacon1), 1000) == HAL_OK){
+	   	 		   myprintf("B1 data sent");
+	   	 	   }
+	  HAL_Delay(3000);
+	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+	  HAL_Delay(2000);
+	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+	  if(HAL_UART_Transmit(&huart1, beacon2, sizeof(beacon2), 1000) == HAL_OK){
+	   	 		   myprintf("B2 data sent");
+	   	 	   }
+
+	  HAL_Delay(3000);
+	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+  }
+  /* USER CODE END 3 */
+}
+
+/**
+  * @brief System Clock Configuration
+  * @retval None
+  */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /** Configure the main internal regulator output voltage
+  */
+  __HAL_RCC_PWR_CLK_ENABLE();
+  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+  /** Initializes the RCC Oscillators according to the specified parameters
+  * in the RCC_OscInitTypeDef structure.
+  */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI|RCC_OSCILLATORTYPE_LSI;
+  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+  RCC_OscInitStruct.LSIState = RCC_LSI_ON;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+  RCC_OscInitStruct.PLL.PLLM = 8;
+  RCC_OscInitStruct.PLL.PLLN = 180;
+  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
+  RCC_OscInitStruct.PLL.PLLQ = 4;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /** Activate the Over-Drive mode
+  */
+  if (HAL_PWREx_EnableOverDrive() != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+/* USER CODE BEGIN 4 */
+
+/* USER CODE END 4 */
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM5 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM5) {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
+}
+
+/**
+  * @brief  This function is executed in case of error occurrence.
+  * @retval None
+  */
+void Error_Handler(void)
+{
+  /* USER CODE BEGIN Error_Handler_Debug */
+  /* User can add his own implementation to report the HAL error return state */
+  __disable_irq();
+  while (1)
+  {
+  }
+  /* USER CODE END Error_Handler_Debug */
+}
+
+#ifdef  USE_FULL_ASSERT
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
+void assert_failed(uint8_t *file, uint32_t line)
+{
+  /* USER CODE BEGIN 6 */
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* USER CODE END 6 */
+}
+#endif /* USE_FULL_ASSERT */
+
+/************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/

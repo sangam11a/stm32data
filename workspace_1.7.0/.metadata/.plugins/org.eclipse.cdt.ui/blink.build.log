@@ -1,0 +1,10 @@
+22:57:37 **** Incremental Build of configuration Debug for project blink ****
+make -j16 all 
+arm-none-eabi-size   blink.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5416	     20	   1636	   7072	   1ba0	blink.elf
+Finished building: default.size.stdout
+ 
+
+22:57:37 Build Finished. 0 errors, 0 warnings. (took 454ms)
+

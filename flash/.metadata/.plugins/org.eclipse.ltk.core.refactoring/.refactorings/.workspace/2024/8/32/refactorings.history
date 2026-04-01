@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete resource &apos;littlefs/Core/Src/MT25QL.h&apos;" deleteContents="false" description="Delete resource &apos;littlefs/Core/Src/MT25QL.h&apos;" element1="/littlefs/Core/Src/MT25QL.h" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1723126197555"/>
+</session>

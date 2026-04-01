@@ -1,0 +1,10 @@
+17:16:16 **** Incremental Build of configuration Debug for project littlefs ****
+make -j16 all 
+arm-none-eabi-size   littlefs.elf 
+   text	   data	    bss	    dec	    hex	filename
+  37396	    492	   9568	  47456	   b960	littlefs.elf
+Finished building: default.size.stdout
+ 
+
+17:16:16 Build Finished. 0 errors, 0 warnings. (took 618ms)
+

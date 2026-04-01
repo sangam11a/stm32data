@@ -1,0 +1,10 @@
+19:14:39 **** Incremental Build of configuration Debug for project free_rtos_18march ****
+make -j16 all 
+arm-none-eabi-size   free_rtos_18march.elf 
+   text	   data	    bss	    dec	    hex	filename
+  28992	    124	   5980	  35096	   8918	free_rtos_18march.elf
+Finished building: default.size.stdout
+ 
+
+19:14:39 Build Finished. 0 errors, 0 warnings. (took 579ms)
+

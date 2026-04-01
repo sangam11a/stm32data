@@ -1,0 +1,82 @@
+11:43:10 **** Incremental Build of configuration Debug for project uart_dma ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F100xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:107:33: warning: passing argument 2 of 'HAL_UART_Receive_DMA' from incompatible pointer type [-Wincompatible-pointer-types]
+  107 |   HAL_UART_Receive_DMA(&huart1, &get1, sizeof(get1));
+      |                                 ^~~~~
+      |                                 |
+      |                                 uint8_t (*)[17] {aka unsigned char (*)[17]}
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:337,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:730:76: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t (*)[17]' {aka 'unsigned char (*)[17]'}
+  730 | HAL_StatusTypeDef HAL_UART_Receive_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                                                                   ~~~~~~~~~^~~~~
+../Core/Src/main.c:109:33: warning: passing argument 2 of 'HAL_UART_Receive_DMA' from incompatible pointer type [-Wincompatible-pointer-types]
+  109 |   HAL_UART_Receive_DMA(&huart2, &rxBuf, sizeof(rxBuf));
+      |                                 ^~~~~~
+      |                                 |
+      |                                 uint8_t (*)[3] {aka unsigned char (*)[3]}
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:337,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:730:76: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t (*)[3]' {aka 'unsigned char (*)[3]'}
+  730 | HAL_StatusTypeDef HAL_UART_Receive_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                                                                   ~~~~~~~~~^~~~~
+../Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+../Core/Src/main.c:271:36: warning: pointer targets in passing argument 2 of 'HAL_UART_Transmit_DMA' differ in signedness [-Wpointer-sign]
+  271 |     HAL_UART_Transmit_DMA(&huart2, "12345678901234567", 17);
+      |                                    ^~~~~~~~~~~~~~~~~~~
+      |                                    |
+      |                                    char *
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:337,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:729:77: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'char *'
+  729 | HAL_StatusTypeDef HAL_UART_Transmit_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                                                                    ~~~~~~~~~^~~~~
+../Core/Src/main.c:278:35: warning: passing argument 2 of 'HAL_UART_Receive_DMA' from incompatible pointer type [-Wincompatible-pointer-types]
+  278 |     HAL_UART_Receive_DMA(&huart2, &rxBuf, sizeof(rxBuf));
+      |                                   ^~~~~~
+      |                                   |
+      |                                   uint8_t (*)[3] {aka unsigned char (*)[3]}
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:337,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:730:76: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t (*)[3]' {aka 'unsigned char (*)[3]'}
+  730 | HAL_StatusTypeDef HAL_UART_Receive_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                                                                   ~~~~~~~~~^~~~~
+../Core/Src/main.c:283:33: warning: passing argument 2 of 'HAL_UART_Receive_DMA' from incompatible pointer type [-Wincompatible-pointer-types]
+  283 |   HAL_UART_Receive_DMA(&huart1, &get1, sizeof(get1));
+      |                                 ^~~~~
+      |                                 |
+      |                                 uint8_t (*)[17] {aka unsigned char (*)[17]}
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:337,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:30,
+                 from ../Core/Inc/main.h:31,
+                 from ../Core/Src/main.c:21:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:730:76: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint8_t (*)[17]' {aka 'unsigned char (*)[17]'}
+  730 | HAL_StatusTypeDef HAL_UART_Receive_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                                                                   ~~~~~~~~~^~~~~
+arm-none-eabi-gcc -o "uart_dma.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\sanga\STM32CubeIDE\workspace_1.7.0\uart_dma\STM32F100C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="uart_dma.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: uart_dma.elf
+ 
+arm-none-eabi-size   uart_dma.elf 
+arm-none-eabi-objdump -h -S  uart_dma.elf  > "uart_dma.list"
+arm-none-eabi-objcopy  -O binary  uart_dma.elf  "uart_dma.bin"
+   text	   data	    bss	    dec	    hex	filename
+  11024	     20	   2004	  13048	   32f8	uart_dma.elf
+Finished building: default.size.stdout
+ 
+Finished building: uart_dma.bin
+ 
+Finished building: uart_dma.list
+ 
+
+11:43:11 Build Finished. 0 errors, 5 warnings. (took 1s.245ms)
+

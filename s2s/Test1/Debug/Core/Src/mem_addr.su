@@ -1,0 +1,14 @@
+mem_addr.c:18:6:Get_Address_Current_Address	32	static
+mem_addr.c:190:6:Write_Address_Data	8	static
+mem_addr.c:262:6:Check_Address_Data_Address	24	static
+mem_addr.c:322:6:Get_Mission_Data_Address	24	static
+mem_addr.c:500:6:Print_Address_Location	4	static
+mem_addr.c:524:6:Check_Flag_Data	24	static
+mem_addr.c:690:6:Print_Flag_Data	8	static
+mem_addr.c:700:6:Store_Flag_Data	8	static
+mem_addr.c:771:6:Check_HK_Data_Address	16	static
+mem_addr.c:802:6:Check_HSSC_Data_Address	16	static
+mem_addr.c:832:6:Check_LoRa_MSN_Data_Address	16	static
+mem_addr.c:865:6:Check_SAT_LOG_Address	16	static
+mem_addr.c:904:9:Transfer_Sector_SFM_MFM	288	static
+mem_addr.c:974:6:Transfer_Bytes_SFM_MFM	280	static

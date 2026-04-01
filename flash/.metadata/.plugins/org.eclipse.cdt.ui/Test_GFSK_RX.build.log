@@ -1,0 +1,10 @@
+13:22:40 **** Incremental Build of configuration Debug for project Test_GFSK_RX ****
+make -j16 all 
+arm-none-eabi-size   Test_GFSK_RX.elf 
+   text	   data	    bss	    dec	    hex	filename
+  46120	    212	   3228	  49560	   c198	Test_GFSK_RX.elf
+Finished building: default.size.stdout
+ 
+
+13:22:41 Build Finished. 0 errors, 0 warnings. (took 651ms)
+
